@@ -100,6 +100,62 @@ impl Payouts {
             .await
     }
 
+    /// Set the inclusive GHS payout range in minor currency units.
+    pub async fn set_limits(
+        &self,
+        request: &SetPayoutLimitsRequest,
+    ) -> Result<PayoutSettingsMutation> {
+        self.set_limits_with_options(request, RequestOptions::default())
+            .await
+    }
+    pub async fn set_limits_with_options(
+        &self,
+        request: &SetPayoutLimitsRequest,
+        options: RequestOptions,
+    ) -> Result<PayoutSettingsMutation> {
+        self.client
+            .request_resource(
+                RequestSpec {
+                    method: "POST",
+                    path: "/payouts/set_limits",
+                    operation: "payouts.set_limits",
+                    field: Some("settings"),
+                    authenticated: true,
+                },
+                Some(request),
+                options,
+            )
+            .await
+    }
+
+    /// Select the balance-transaction aging rule used for payouts.
+    pub async fn set_bt_aging_spec(
+        &self,
+        request: &SetPayoutBTAgingSpecRequest,
+    ) -> Result<PayoutSettingsMutation> {
+        self.set_bt_aging_spec_with_options(request, RequestOptions::default())
+            .await
+    }
+    pub async fn set_bt_aging_spec_with_options(
+        &self,
+        request: &SetPayoutBTAgingSpecRequest,
+        options: RequestOptions,
+    ) -> Result<PayoutSettingsMutation> {
+        self.client
+            .request_resource(
+                RequestSpec {
+                    method: "POST",
+                    path: "/payouts/set_bt_aging_spec",
+                    operation: "payouts.set_bt_aging_spec",
+                    field: Some("settings"),
+                    authenticated: true,
+                },
+                Some(request),
+                options,
+            )
+            .await
+    }
+
     /// Get payout settings
     pub async fn settings(&self) -> Result<PayoutSettingsLookup> {
         self.settings_with_options(RequestOptions::default()).await
