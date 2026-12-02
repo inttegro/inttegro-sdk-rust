@@ -100,7 +100,11 @@ impl Payouts {
             .await
     }
 
-    /// Set the inclusive GHS payout range in minor currency units.
+    /// Updates the inclusive payout amount range for GHS.
+    ///
+    /// Amounts are integral minor units, so `25000` represents GHS 250.00. The
+    /// minimum must not exceed the maximum, and both values must be permitted by
+    /// the application's operating policy. Returns the effective payout settings.
     pub async fn set_limits(
         &self,
         request: &SetPayoutLimitsRequest,
@@ -108,6 +112,7 @@ impl Payouts {
         self.set_limits_with_options(request, RequestOptions::default())
             .await
     }
+    /// Updates payout limits with explicit request options.
     pub async fn set_limits_with_options(
         &self,
         request: &SetPayoutLimitsRequest,
@@ -128,7 +133,11 @@ impl Payouts {
             .await
     }
 
-    /// Select the balance-transaction aging rule used for payouts.
+    /// Selects when balance transactions become eligible for future payouts.
+    ///
+    /// The selected canonical rule must be permitted by the application's
+    /// operating policy. Changing it does not rewrite payouts that have already
+    /// been created. Returns the effective payout settings.
     pub async fn set_bt_aging_spec(
         &self,
         request: &SetPayoutBTAgingSpecRequest,
@@ -136,6 +145,7 @@ impl Payouts {
         self.set_bt_aging_spec_with_options(request, RequestOptions::default())
             .await
     }
+    /// Selects the aging rule with explicit request options.
     pub async fn set_bt_aging_spec_with_options(
         &self,
         request: &SetPayoutBTAgingSpecRequest,

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+
+- Added strongly typed payout settings operations for configuring GHS amount
+  limits and selecting the balance-transaction aging specification.
+
 ## 0.12.0
 
 - Breaking: removed provider-specific Chime delivery-event fields and the
