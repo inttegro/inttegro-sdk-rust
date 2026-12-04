@@ -32,6 +32,8 @@ pub mod money;
 pub use money::*;
 pub mod order;
 pub use order::*;
+pub mod offer;
+pub use offer::*;
 pub mod otp;
 pub use otp::*;
 pub mod operating_policy;

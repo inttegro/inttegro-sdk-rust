@@ -10,7 +10,7 @@ pub use balance_snapshot::*;
 use generated::*;
 pub use generated::{
     app, balance, balance_transaction, bank_account, broadcast, checkout, children_policy, chime,
-    country, customer, file, file_link, financial_account, message_template, money,
+    country, customer, file, file_link, financial_account, message_template, money, offer,
     operating_policy, order, otp, payment, payment_method, payout, price, product, purchase_intent,
     refund, search, secret_key, shared, upload_request, wallet,
 };
@@ -270,6 +270,15 @@ impl Client {
     }
     pub fn products(&self) -> Products {
         Products::new(self.clone())
+    }
+    pub fn coupons(&self) -> Coupons {
+        Coupons::new(self.clone())
+    }
+    pub fn discounts(&self) -> Discounts {
+        Discounts::new(self.clone())
+    }
+    pub fn promotions(&self) -> Promotions {
+        Promotions::new(self.clone())
     }
     pub fn purchase_intents(&self) -> PurchaseIntents {
         PurchaseIntents::new(self.clone())

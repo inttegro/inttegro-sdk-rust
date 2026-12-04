@@ -1,4 +1,11 @@
 use inttegro::money::Currency;
+use inttegro::offer::{
+    CouponBenefitParams, CouponDuration, CouponDurationUnit, CouponPercentOff, CouponPromoDefaults,
+    CreateCouponRequest, CreateDiscountRequest, CreatePromotionRequest, DiscountAppliesTo,
+    DiscountBenefitParams, DiscountPercentOffParams, OfferProfile, OfferTargetReference,
+    PromotionActivation, PromotionActivationMode, PromotionScheduleParams, PromotionTargetType,
+    PromotionVisibility,
+};
 use inttegro::operating_policy::{
     OperatingPolicyCapabilitiesInput, OperatingPolicySelection, OperatingPolicySelectionById,
 };
@@ -23,6 +30,80 @@ fn public_types_are_concurrency_safe() {
     assert_send_sync::<Order>();
     assert_send_sync::<CreateOrderRequest>();
     let _ = RequestOptions::default();
+}
+
+#[test]
+fn offer_resources_are_typed_and_preserve_wire_shapes() {
+    let profile = OfferProfile {
+        name: "Launch offer".into(),
+        about: None,
+    };
+    let coupon = CreateCouponRequest {
+        code: "WELCOME10".into(),
+        profile: profile.clone(),
+        benefits: vec![CouponBenefitParams::PercentOff {
+            percent_off: CouponPercentOff {
+                percentage: "10".into(),
+            },
+        }],
+        promo_defaults: CouponPromoDefaults {
+            duration: CouponDuration {
+                value: 30,
+                unit: CouponDurationUnit::Day,
+            },
+        },
+        reference: None,
+        custom_data: None,
+    };
+    let discount = CreateDiscountRequest {
+        profile: profile.clone(),
+        conditions: vec![],
+        applies_to: vec![DiscountAppliesTo::Order],
+        benefit: DiscountBenefitParams::PercentOff {
+            percent_off: DiscountPercentOffParams {
+                percentage: "15".into(),
+                maximum_amount: None,
+            },
+        },
+        reference: None,
+        custom_data: None,
+    };
+    let promotion = CreatePromotionRequest {
+        r#type: PromotionTargetType::Coupon,
+        profile,
+        schedule: PromotionScheduleParams {
+            starts_at: "2026-12-04T00:00:00Z".parse().unwrap(),
+            ends_at: None,
+            visibility: PromotionVisibility::Public,
+        },
+        activation: PromotionActivation {
+            mode: PromotionActivationMode::Automatic,
+        },
+        priority: 10,
+        coupon: Some(OfferTargetReference {
+            id: "co_123".into(),
+        }),
+        discount: None,
+        custom_data: None,
+    };
+
+    assert_eq!(
+        serde_json::to_value(coupon).unwrap()["promo_defaults"]["duration"]["unit"],
+        serde_json::json!("day")
+    );
+    assert_eq!(
+        serde_json::to_value(discount).unwrap()["applies_to"][0]["type"],
+        serde_json::json!("order")
+    );
+    assert_eq!(
+        serde_json::to_value(promotion).unwrap()["type"],
+        serde_json::json!("coupon")
+    );
+
+    let client = Client::builder("sk_test_example").build().unwrap();
+    let _ = client.coupons();
+    let _ = client.discounts();
+    let _ = client.promotions();
 }
 
 #[test]

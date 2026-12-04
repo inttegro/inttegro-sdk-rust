@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0
+
+- Added typed coupon, discount, and promotion resources covering their complete
+  public operation sets.
+
 ## 0.13.0
 
 - Added strongly typed payout settings operations for configuring GHS amount
