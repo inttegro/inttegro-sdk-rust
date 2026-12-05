@@ -1,9 +1,6 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{
-    BalanceTransactionAllocation, BalanceTransactionAmount, BalanceTransactionType,
-    PayoutConfiguration,
-};
+use crate::{BalanceTransactionAllocation, BalanceTransactionAmount, BalanceTransactionType};
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -28,8 +25,6 @@ pub struct BalanceTransaction {
     pub payment_id: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub payout_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub payout_configuration: Option<PayoutConfiguration>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pending_amount: Option<BalanceTransactionAmount>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

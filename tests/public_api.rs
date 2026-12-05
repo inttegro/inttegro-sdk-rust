@@ -263,7 +263,13 @@ fn balance_transaction_exposes_all_public_allocations() {
             "type": "payment",
             "payment_id": "py_1",
             "order_id": "or_1",
-            "amount": {"currency": "ghs", "value": 2500},
+            "amount": {
+                "available": 1500,
+                "currency": "ghs",
+                "pending": 1000,
+                "spent": 0,
+                "value": 2500
+            },
             "available_amount": {"currency": "ghs", "value": 1500},
             "pending_amount": {"currency": "ghs", "value": 1000},
             "spent_amount": {"currency": "ghs", "value": 0},
@@ -282,6 +288,8 @@ fn balance_transaction_exposes_all_public_allocations() {
         }))
         .unwrap();
 
+    assert_eq!(transaction.amount.available, Some(1500));
+    assert_eq!(transaction.amount.spent, Some(0));
     assert_eq!(transaction.available_amount.unwrap().value, 1500);
     let allocation = transaction.allocations.unwrap().into_iter().next().unwrap();
     let inttegro::balance_transaction::BalanceTransactionAllocation::Payout {
