@@ -7,7 +7,7 @@ integrations.
 
 ```toml
 [dependencies]
-inttegro = "0.6.2"
+inttegro = "0.15.0"
 ```
 
 ```rust,no_run

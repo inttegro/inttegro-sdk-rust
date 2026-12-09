@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.0
+
+- Breaking: dropped redundant generated type prefixes across request and domain models.
+- Breaking: aligned balance-transaction models to the public contract, including payment amount partitions.
+
 ## 0.14.0
 
 - Added typed coupon, discount, and promotion resources covering their complete
