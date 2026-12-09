@@ -2,22 +2,16 @@ use inttegro::money::Currency;
 use inttegro::offer::{
     CouponBenefitParams, CouponDuration, CouponDurationUnit, CouponPercentOff, CouponPromoDefaults,
     CreateCouponRequest, CreateDiscountRequest, CreatePromotionRequest, DiscountAppliesTo,
-    DiscountBenefitParams, DiscountPercentOffParams, Profile, TargetReference,
-    PromotionActivation, PromotionActivationMode, PromotionScheduleParams, PromotionTargetType,
-    PromotionVisibility,
+    DiscountBenefitParams, DiscountPercentOffParams, Profile, PromotionActivation,
+    PromotionActivationMode, PromotionScheduleParams, PromotionTargetType, PromotionVisibility,
+    TargetReference,
 };
-use inttegro::operating_policy::{
-    CapabilitiesInput, Selection, SelectionById,
-};
+use inttegro::operating_policy::{CapabilitiesInput, Selection, SelectionById};
 use inttegro::order::{CreateRequest, Order};
 use inttegro::otp::Purpose;
-use inttegro::payout::{
-    BalanceTransaction, BalanceTransactionStatus, SettingsMutation,
-};
+use inttegro::payout::{BalanceTransaction, BalanceTransactionStatus, SettingsMutation};
 use inttegro::purchase_intent::PurchaseIntent;
-use inttegro::refund::{
-    Refund, OrderLineItem, Settlement, SettlementPaymentMethod,
-};
+use inttegro::refund::{OrderLineItem, Refund, Settlement, SettlementPaymentMethod};
 use inttegro::{BalanceSnapshot, Client, CustomData, CustomDataPatch, RequestOptions};
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -143,11 +137,9 @@ fn operating_policy_selection_preserves_named_and_inline_wire_shapes() {
         serde_json::json!({"id": "op_123"})
     );
 
-    let inline = Selection::Inline(
-        inttegro::operating_policy::InlineSelection {
-            capabilities: CapabilitiesInput::default(),
-        },
-    );
+    let inline = Selection::Inline(inttegro::operating_policy::InlineSelection {
+        capabilities: CapabilitiesInput::default(),
+    });
     assert_eq!(
         serde_json::to_value(inline).unwrap(),
         serde_json::json!({"capabilities": {}})
@@ -194,10 +186,7 @@ fn payout_contributions_expose_their_typed_allocation_status() {
     }))
     .unwrap();
 
-    assert_eq!(
-        contribution.status,
-        BalanceTransactionStatus::Reserved
-    );
+    assert_eq!(contribution.status, BalanceTransactionStatus::Reserved);
     assert_eq!(
         serde_json::to_value(contribution).unwrap()["status"],
         serde_json::json!("reserved")
@@ -292,9 +281,7 @@ fn balance_transaction_exposes_all_public_allocations() {
     assert_eq!(transaction.amount.spent, Some(0));
     assert_eq!(transaction.available_amount.unwrap().value, 1500);
     let allocation = transaction.allocations.unwrap().into_iter().next().unwrap();
-    let inttegro::balance_transaction::Allocation::Payout {
-        payout, status, ..
-    } = allocation
+    let inttegro::balance_transaction::Allocation::Payout { payout, status, .. } = allocation
     else {
         panic!("expected payout allocation");
     };

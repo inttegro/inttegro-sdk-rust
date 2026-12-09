@@ -1,4 +1,3 @@
-
 impl crate::payment::Payment {
     /// Whether the payment completed successfully.
     pub fn is_paid(&self) -> bool {
@@ -53,7 +52,9 @@ impl crate::order::Order {
 
     /// Nested payment action details, when the order's payment requires action.
     pub fn required_payment_action(&self) -> Option<&crate::payment::NextAction> {
-        self.payment.as_ref().and_then(crate::payment::Payment::required_action)
+        self.payment
+            .as_ref()
+            .and_then(crate::payment::Payment::required_action)
     }
 }
 

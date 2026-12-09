@@ -1,8 +1,10 @@
 //! Typed Inttegro API resource operations.
 
-
 #[allow(unused_imports)]
-use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
+use crate::{
+    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
+    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
+};
 /// Operations for Inttegro message templates.
 #[derive(Clone)]
 pub struct MessageTemplates {
@@ -145,10 +147,7 @@ impl MessageTemplates {
     }
 
     /// Page message templates
-    pub async fn page(
-        &self,
-        request: &super::PageRequest,
-    ) -> Result<super::Page> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }

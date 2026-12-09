@@ -1,9 +1,7 @@
 use inttegro::purchase_intent::{
-    CreatePresentation, CreatePresentationBuyPage,
-    CreatePresentationBuyPageText, CreateRequest,
-    CreateRequestQuantity, PurchaseIntent, UpdatePresentation,
-    UpdatePresentationBuyPage, UpdatePresentationBuyPageText,
-    UpdateRequest,
+    CreatePresentation, CreatePresentationBuyPage, CreatePresentationBuyPageText, CreateRequest,
+    CreateRequestQuantity, PurchaseIntent, UpdatePresentation, UpdatePresentationBuyPage,
+    UpdatePresentationBuyPageText, UpdateRequest,
 };
 
 #[test]

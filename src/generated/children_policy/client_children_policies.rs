@@ -25,7 +25,10 @@ impl ChildrenPolicies {
         self.lookup_with_options(RequestOptions::default()).await
     }
 
-    pub async fn lookup_with_options(&self, options: RequestOptions) -> Result<super::ChildrenPolicy> {
+    pub async fn lookup_with_options(
+        &self,
+        options: RequestOptions,
+    ) -> Result<super::ChildrenPolicy> {
         self.lookup_request(None, options).await
     }
 

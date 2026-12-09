@@ -1,8 +1,10 @@
 //! Typed Inttegro API resource operations.
 
-
 #[allow(unused_imports)]
-use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
+use crate::{
+    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
+    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
+};
 /// Operations for Inttegro chimes.
 #[derive(Clone)]
 pub struct Chimes {
@@ -115,7 +117,10 @@ impl Chimes {
     }
 
     /// Schedule Chimes
-    pub async fn schedule(&self, request: &super::ScheduleRequest) -> Result<super::ScheduleCreationDetail> {
+    pub async fn schedule(
+        &self,
+        request: &super::ScheduleRequest,
+    ) -> Result<super::ScheduleCreationDetail> {
         self.schedule_with_options(request, RequestOptions::default())
             .await
     }
@@ -141,7 +146,10 @@ impl Chimes {
     }
 
     /// Broadcast Chimes
-    pub async fn broadcast(&self, request: &crate::broadcast::Request) -> Result<crate::broadcast::CreationDetail> {
+    pub async fn broadcast(
+        &self,
+        request: &crate::broadcast::Request,
+    ) -> Result<crate::broadcast::CreationDetail> {
         self.broadcast_with_options(request, RequestOptions::default())
             .await
     }

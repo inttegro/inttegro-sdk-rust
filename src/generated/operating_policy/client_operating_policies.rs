@@ -41,7 +41,10 @@ impl OperatingPolicies {
     }
 
     /// Retrieve the latest active operating-policy version.
-    pub async fn lookup(&self, operating_policy_id: impl Into<String>) -> Result<super::OperatingPolicy> {
+    pub async fn lookup(
+        &self,
+        operating_policy_id: impl Into<String>,
+    ) -> Result<super::OperatingPolicy> {
         self.lookup_with_options(operating_policy_id, RequestOptions::default())
             .await
     }
@@ -98,10 +101,7 @@ impl OperatingPolicies {
     }
 
     /// List immutable versions of one operating policy, newest first.
-    pub async fn page(
-        &self,
-        request: &super::PageRequest,
-    ) -> Result<super::Page> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }

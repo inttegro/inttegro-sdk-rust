@@ -1,8 +1,10 @@
 //! Typed Inttegro API resource operations.
 
-
 #[allow(unused_imports)]
-use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
+use crate::{
+    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
+    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
+};
 /// Operations for Inttegro broadcasts.
 #[derive(Clone)]
 pub struct Broadcasts {

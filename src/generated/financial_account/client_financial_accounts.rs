@@ -1,8 +1,10 @@
 //! Typed Inttegro API resource operations.
 
-
 #[allow(unused_imports)]
-use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
+use crate::{
+    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
+    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
+};
 /// Operations for Inttegro financial accounts.
 #[derive(Clone)]
 pub struct FinancialAccounts {
@@ -15,10 +17,7 @@ impl FinancialAccounts {
     }
 
     /// Create a financial account
-    pub async fn create(
-        &self,
-        request: &super::CreateRequest,
-    ) -> Result<super::FinancialAccount> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::FinancialAccount> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
@@ -70,10 +69,7 @@ impl FinancialAccounts {
     }
 
     /// Page through financial accounts
-    pub async fn page(
-        &self,
-        request: &super::PageRequest,
-    ) -> Result<super::Page> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
@@ -125,10 +121,7 @@ impl FinancialAccounts {
     }
 
     /// Connect a financial account
-    pub async fn connect(
-        &self,
-        request: &super::CreateRequest,
-    ) -> Result<super::FinancialAccount> {
+    pub async fn connect(&self, request: &super::CreateRequest) -> Result<super::FinancialAccount> {
         self.connect_with_options(request, RequestOptions::default())
             .await
     }
@@ -154,10 +147,7 @@ impl FinancialAccounts {
     }
 
     /// Update a financial account
-    pub async fn update(
-        &self,
-        request: &super::UpdateRequest,
-    ) -> Result<super::FinancialAccount> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::FinancialAccount> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
@@ -183,10 +173,7 @@ impl FinancialAccounts {
     }
 
     /// Enable push capability
-    pub async fn enable_push(
-        &self,
-        request: &super::IDRequest,
-    ) -> Result<super::FinancialAccount> {
+    pub async fn enable_push(&self, request: &super::IDRequest) -> Result<super::FinancialAccount> {
         self.enable_push_with_options(request, RequestOptions::default())
             .await
     }

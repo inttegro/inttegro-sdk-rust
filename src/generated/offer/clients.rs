@@ -1,6 +1,5 @@
 //! Typed coupon, discount, and promotion operations.
 
-
 use crate::{Client, RequestOptions, RequestSpec, Result};
 macro_rules! resource_call {
     ($self:ident, $request:ident, $options:ident, $path:literal, $operation:literal, $field:literal, $output:ty) => {
@@ -239,7 +238,10 @@ impl Promotions {
     pub(crate) fn new(client: Client) -> Self {
         Self { client }
     }
-    pub async fn create(&self, request: &super::CreatePromotionRequest) -> Result<super::Promotion> {
+    pub async fn create(
+        &self,
+        request: &super::CreatePromotionRequest,
+    ) -> Result<super::Promotion> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
@@ -258,7 +260,10 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn lookup(&self, request: &super::LookupPromotionRequest) -> Result<super::Promotion> {
+    pub async fn lookup(
+        &self,
+        request: &super::LookupPromotionRequest,
+    ) -> Result<super::Promotion> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
@@ -277,7 +282,10 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn update(&self, request: &super::UpdatePromotionRequest) -> Result<super::Promotion> {
+    pub async fn update(
+        &self,
+        request: &super::UpdatePromotionRequest,
+    ) -> Result<super::Promotion> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
@@ -296,7 +304,10 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn page(&self, request: &super::PagePromotionsRequest) -> Result<super::PromotionPage> {
+    pub async fn page(
+        &self,
+        request: &super::PagePromotionsRequest,
+    ) -> Result<super::PromotionPage> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
@@ -315,7 +326,10 @@ impl Promotions {
             PromotionPage
         )
     }
-    pub async fn activate(&self, request: &super::PromotionActionRequest) -> Result<super::Promotion> {
+    pub async fn activate(
+        &self,
+        request: &super::PromotionActionRequest,
+    ) -> Result<super::Promotion> {
         self.activate_with_options(request, RequestOptions::default())
             .await
     }
@@ -334,7 +348,10 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn deactivate(&self, request: &super::PromotionActionRequest) -> Result<super::Promotion> {
+    pub async fn deactivate(
+        &self,
+        request: &super::PromotionActionRequest,
+    ) -> Result<super::Promotion> {
         self.deactivate_with_options(request, RequestOptions::default())
             .await
     }
@@ -375,7 +392,10 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn archive(&self, request: &super::PromotionActionRequest) -> Result<super::Promotion> {
+    pub async fn archive(
+        &self,
+        request: &super::PromotionActionRequest,
+    ) -> Result<super::Promotion> {
         self.archive_with_options(request, RequestOptions::default())
             .await
     }

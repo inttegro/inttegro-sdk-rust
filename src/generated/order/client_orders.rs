@@ -1,8 +1,10 @@
 //! Typed Inttegro API resource operations.
 
-
 #[allow(unused_imports)]
-use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
+use crate::{
+    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
+    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
+};
 /// Operations for Inttegro orders.
 #[derive(Clone)]
 pub struct Orders {
@@ -119,7 +121,10 @@ impl Orders {
     }
 
     /// Confirm payment with token
-    pub async fn confirm_payment(&self, request: &crate::payment::ConfirmRequest) -> Result<super::Order> {
+    pub async fn confirm_payment(
+        &self,
+        request: &crate::payment::ConfirmRequest,
+    ) -> Result<super::Order> {
         self.confirm_payment_with_options(request, RequestOptions::default())
             .await
     }

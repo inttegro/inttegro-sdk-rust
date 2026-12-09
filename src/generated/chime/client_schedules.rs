@@ -1,8 +1,10 @@
 //! Typed Inttegro API resource operations.
 
-
 #[allow(unused_imports)]
-use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
+use crate::{
+    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
+    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
+};
 /// Operations for Inttegro schedules.
 #[derive(Clone)]
 pub struct Schedules {
@@ -15,7 +17,10 @@ impl Schedules {
     }
 
     /// Look up a scheduled Chime
-    pub async fn lookup(&self, request: &super::LookupScheduleRequest) -> Result<super::ScheduleDetail> {
+    pub async fn lookup(
+        &self,
+        request: &super::LookupScheduleRequest,
+    ) -> Result<super::ScheduleDetail> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
@@ -41,7 +46,10 @@ impl Schedules {
     }
 
     /// Cancel a scheduled Chime
-    pub async fn cancel(&self, request: &super::CancelScheduleRequest) -> Result<super::ScheduleCancelDetail> {
+    pub async fn cancel(
+        &self,
+        request: &super::CancelScheduleRequest,
+    ) -> Result<super::ScheduleCancelDetail> {
         self.cancel_with_options(request, RequestOptions::default())
             .await
     }

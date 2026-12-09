@@ -1,8 +1,10 @@
 //! Typed Inttegro API resource operations.
 
-
 #[allow(unused_imports)]
-use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
+use crate::{
+    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
+    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
+};
 /// Operations for Inttegro payment methods.
 #[derive(Clone)]
 pub struct PaymentMethods {
@@ -236,10 +238,7 @@ impl PaymentMethods {
         self.settings_with_options(RequestOptions::default()).await
     }
     /// Get payment method settings with per-request options.
-    pub async fn settings_with_options(
-        &self,
-        options: RequestOptions,
-    ) -> Result<super::Settings> {
+    pub async fn settings_with_options(&self, options: RequestOptions) -> Result<super::Settings> {
         let body = serde_json::json!({});
         self.client
             .request_resource(

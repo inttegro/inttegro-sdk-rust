@@ -1,8 +1,10 @@
 //! Typed Inttegro API resource operations.
 
-
 #[allow(unused_imports)]
-use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
+use crate::{
+    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
+    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
+};
 /// Operations for Inttegro products.
 #[derive(Clone)]
 pub struct Products {
@@ -41,7 +43,10 @@ impl Products {
     }
 
     /// Add a price to a product
-    pub async fn add_price(&self, request: &super::AddPriceRequest) -> Result<crate::price::CatalogPrice> {
+    pub async fn add_price(
+        &self,
+        request: &super::AddPriceRequest,
+    ) -> Result<crate::price::CatalogPrice> {
         self.add_price_with_options(request, RequestOptions::default())
             .await
     }
