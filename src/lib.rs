@@ -7,7 +7,6 @@ mod semantic_collections;
 mod timestamp;
 
 pub use balance_snapshot::*;
-use generated::*;
 pub use generated::{
     app, balance, balance_transaction, bank_account, broadcast, checkout, children_policy, chime,
     country, customer, file, file_link, financial_account, message_template, money, offer,
@@ -211,89 +210,89 @@ impl Client {
         ClientBuilder::new(api_key)
     }
 
-    pub fn apps(&self) -> Apps {
-        Apps::new(self.clone())
+    pub fn apps(&self) -> crate::app::Apps {
+        crate::app::Apps::new(self.clone())
     }
-    pub fn children_policies(&self) -> ChildrenPolicies {
-        ChildrenPolicies::new(self.clone())
+    pub fn children_policies(&self) -> crate::children_policy::ChildrenPolicies {
+        crate::children_policy::ChildrenPolicies::new(self.clone())
     }
-    pub fn operating_policies(&self) -> OperatingPolicies {
-        OperatingPolicies::new(self.clone())
+    pub fn operating_policies(&self) -> crate::operating_policy::OperatingPolicies {
+        crate::operating_policy::OperatingPolicies::new(self.clone())
     }
-    pub fn balance_transactions(&self) -> BalanceTransactions {
-        BalanceTransactions::new(self.clone())
+    pub fn balance_transactions(&self) -> crate::balance_transaction::BalanceTransactions {
+        crate::balance_transaction::BalanceTransactions::new(self.clone())
     }
-    pub fn balances(&self) -> Balances {
-        Balances::new(self.clone())
+    pub fn balances(&self) -> crate::balance::Balances {
+        crate::balance::Balances::new(self.clone())
     }
-    pub fn broadcasts(&self) -> Broadcasts {
-        Broadcasts::new(self.clone())
+    pub fn broadcasts(&self) -> crate::broadcast::Broadcasts {
+        crate::broadcast::Broadcasts::new(self.clone())
     }
-    pub fn chimes(&self) -> Chimes {
-        Chimes::new(self.clone())
+    pub fn chimes(&self) -> crate::chime::Chimes {
+        crate::chime::Chimes::new(self.clone())
     }
-    pub fn customers(&self) -> Customers {
-        Customers::new(self.clone())
+    pub fn customers(&self) -> crate::customer::Customers {
+        crate::customer::Customers::new(self.clone())
     }
-    pub fn file_links(&self) -> FileLinks {
-        FileLinks::new(self.clone())
+    pub fn file_links(&self) -> crate::file_link::FileLinks {
+        crate::file_link::FileLinks::new(self.clone())
     }
-    pub fn file_references(&self) -> FileReferences {
-        FileReferences::new(self.clone())
+    pub fn file_references(&self) -> crate::file::FileReferences {
+        crate::file::FileReferences::new(self.clone())
     }
-    pub fn files(&self) -> Files {
-        Files::new(self.clone())
+    pub fn files(&self) -> crate::file::Files {
+        crate::file::Files::new(self.clone())
     }
-    pub fn financial_accounts(&self) -> FinancialAccounts {
-        FinancialAccounts::new(self.clone())
+    pub fn financial_accounts(&self) -> crate::financial_account::FinancialAccounts {
+        crate::financial_account::FinancialAccounts::new(self.clone())
     }
-    pub fn keys(&self) -> Keys {
-        Keys::new(self.clone())
+    pub fn keys(&self) -> crate::secret_key::Keys {
+        crate::secret_key::Keys::new(self.clone())
     }
-    pub fn message_templates(&self) -> MessageTemplates {
-        MessageTemplates::new(self.clone())
+    pub fn message_templates(&self) -> crate::message_template::MessageTemplates {
+        crate::message_template::MessageTemplates::new(self.clone())
     }
-    pub fn orders(&self) -> Orders {
-        Orders::new(self.clone())
+    pub fn orders(&self) -> crate::order::Orders {
+        crate::order::Orders::new(self.clone())
     }
-    pub fn otp(&self) -> Otp {
-        Otp::new(self.clone())
+    pub fn otp(&self) -> crate::otp::Otp {
+        crate::otp::Otp::new(self.clone())
     }
-    pub fn payment_methods(&self) -> PaymentMethods {
-        PaymentMethods::new(self.clone())
+    pub fn payment_methods(&self) -> crate::payment_method::PaymentMethods {
+        crate::payment_method::PaymentMethods::new(self.clone())
     }
-    pub fn payouts(&self) -> Payouts {
-        Payouts::new(self.clone())
+    pub fn payouts(&self) -> crate::payout::Payouts {
+        crate::payout::Payouts::new(self.clone())
     }
-    pub fn prices(&self) -> Prices {
-        Prices::new(self.clone())
+    pub fn prices(&self) -> crate::price::Prices {
+        crate::price::Prices::new(self.clone())
     }
-    pub fn products(&self) -> Products {
-        Products::new(self.clone())
+    pub fn products(&self) -> crate::product::Products {
+        crate::product::Products::new(self.clone())
     }
-    pub fn coupons(&self) -> Coupons {
-        Coupons::new(self.clone())
+    pub fn coupons(&self) -> crate::offer::Coupons {
+        crate::offer::Coupons::new(self.clone())
     }
-    pub fn discounts(&self) -> Discounts {
-        Discounts::new(self.clone())
+    pub fn discounts(&self) -> crate::offer::Discounts {
+        crate::offer::Discounts::new(self.clone())
     }
-    pub fn promotions(&self) -> Promotions {
-        Promotions::new(self.clone())
+    pub fn promotions(&self) -> crate::offer::Promotions {
+        crate::offer::Promotions::new(self.clone())
     }
-    pub fn purchase_intents(&self) -> PurchaseIntents {
-        PurchaseIntents::new(self.clone())
+    pub fn purchase_intents(&self) -> crate::purchase_intent::PurchaseIntents {
+        crate::purchase_intent::PurchaseIntents::new(self.clone())
     }
-    pub fn refunds(&self) -> Refunds {
-        Refunds::new(self.clone())
+    pub fn refunds(&self) -> crate::refund::Refunds {
+        crate::refund::Refunds::new(self.clone())
     }
-    pub fn schedules(&self) -> Schedules {
-        Schedules::new(self.clone())
+    pub fn schedules(&self) -> crate::chime::Schedules {
+        crate::chime::Schedules::new(self.clone())
     }
-    pub fn specifications(&self) -> Specifications {
-        Specifications::new(self.clone())
+    pub fn specifications(&self) -> crate::country::Specifications {
+        crate::country::Specifications::new(self.clone())
     }
-    pub fn upload_requests(&self) -> UploadRequests {
-        UploadRequests::new(self.clone())
+    pub fn upload_requests(&self) -> crate::upload_request::UploadRequests {
+        crate::upload_request::UploadRequests::new(self.clone())
     }
 
     async fn request_resource<B: Serialize + ?Sized, T: DeserializeOwned>(
@@ -676,7 +675,7 @@ impl Client {
         request: FulfillUploadRequest,
         options: RequestOptions,
         operation: &str,
-    ) -> Result<UploadFulfillment> {
+    ) -> Result<crate::upload_request::Fulfillment> {
         let query = [("id", request.id), ("token", request.token)];
         let form = reqwest::multipart::Form::new().part(
             "file",

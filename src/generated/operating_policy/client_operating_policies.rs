@@ -1,9 +1,6 @@
 //! Operating-policy API operations.
 
-use super::{
-    CreateOperatingPolicyRequest, OperatingPolicy, OperatingPolicyPage,
-    PageOperatingPoliciesRequest, UpdateOperatingPolicyRequest,
-};
+#[allow(unused_imports)]
 use crate::{Client, InttegroError, RequestOptions, RequestSpec, Result};
 use serde::Serialize;
 
@@ -24,16 +21,16 @@ impl OperatingPolicies {
         Self { client }
     }
 
-    pub async fn create(&self, request: &CreateOperatingPolicyRequest) -> Result<OperatingPolicy> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::OperatingPolicy> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn create_with_options(
         &self,
-        request: &CreateOperatingPolicyRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<OperatingPolicy> {
+    ) -> Result<super::OperatingPolicy> {
         self.request(
             "/operating_policies/create",
             "operating_policies.create",
@@ -44,7 +41,7 @@ impl OperatingPolicies {
     }
 
     /// Retrieve the latest active operating-policy version.
-    pub async fn lookup(&self, operating_policy_id: impl Into<String>) -> Result<OperatingPolicy> {
+    pub async fn lookup(&self, operating_policy_id: impl Into<String>) -> Result<super::OperatingPolicy> {
         self.lookup_with_options(operating_policy_id, RequestOptions::default())
             .await
     }
@@ -53,7 +50,7 @@ impl OperatingPolicies {
         &self,
         operating_policy_id: impl Into<String>,
         options: RequestOptions,
-    ) -> Result<OperatingPolicy> {
+    ) -> Result<super::OperatingPolicy> {
         let operating_policy_id = operating_policy_id.into();
         self.lookup_request(&operating_policy_id, None, options)
             .await
@@ -64,7 +61,7 @@ impl OperatingPolicies {
         &self,
         operating_policy_id: impl Into<String>,
         version: u64,
-    ) -> Result<OperatingPolicy> {
+    ) -> Result<super::OperatingPolicy> {
         self.lookup_version_with_options(operating_policy_id, version, RequestOptions::default())
             .await
     }
@@ -74,7 +71,7 @@ impl OperatingPolicies {
         operating_policy_id: impl Into<String>,
         version: u64,
         options: RequestOptions,
-    ) -> Result<OperatingPolicy> {
+    ) -> Result<super::OperatingPolicy> {
         let operating_policy_id = operating_policy_id.into();
         self.lookup_request(&operating_policy_id, Some(version), options)
             .await
@@ -85,7 +82,7 @@ impl OperatingPolicies {
         operating_policy_id: &str,
         version: Option<u64>,
         options: RequestOptions,
-    ) -> Result<OperatingPolicy> {
+    ) -> Result<super::OperatingPolicy> {
         validate_request(operating_policy_id, version)?;
         let body = LookupOperatingPolicyBody {
             operating_policy_id,
@@ -103,17 +100,17 @@ impl OperatingPolicies {
     /// List immutable versions of one operating policy, newest first.
     pub async fn page(
         &self,
-        request: &PageOperatingPoliciesRequest,
-    ) -> Result<OperatingPolicyPage> {
+        request: &super::PageRequest,
+    ) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn page_with_options(
         &self,
-        request: &PageOperatingPoliciesRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<OperatingPolicyPage> {
+    ) -> Result<super::Page> {
         validate_request(&request.operating_policy_id, None)?;
         self.client
             .request_resource(
@@ -130,16 +127,16 @@ impl OperatingPolicies {
             .await
     }
 
-    pub async fn update(&self, request: &UpdateOperatingPolicyRequest) -> Result<OperatingPolicy> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::OperatingPolicy> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn update_with_options(
         &self,
-        request: &UpdateOperatingPolicyRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<OperatingPolicy> {
+    ) -> Result<super::OperatingPolicy> {
         self.request(
             "/operating_policies/update",
             "operating_policies.update",
@@ -155,7 +152,7 @@ impl OperatingPolicies {
         operation: &'static str,
         body: &B,
         options: RequestOptions,
-    ) -> Result<OperatingPolicy> {
+    ) -> Result<super::OperatingPolicy> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -188,7 +185,7 @@ fn validate_request(operating_policy_id: &str, version: Option<u64>) -> Result<(
 
 #[cfg(test)]
 mod tests {
-    use super::LookupOperatingPolicyBody;
+    use super::*;
 
     #[test]
     fn lookup_body_omits_or_serializes_exact_version() {

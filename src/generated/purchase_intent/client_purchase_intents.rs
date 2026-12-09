@@ -1,13 +1,8 @@
 //! Typed Inttegro API resource operations.
 
-#[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
-use crate::{
-    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
-    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
-};
 
+#[allow(unused_imports)]
+use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
 /// Operations for Inttegro purchase intents.
 #[derive(Clone)]
 pub struct PurchaseIntents {
@@ -20,16 +15,16 @@ impl PurchaseIntents {
     }
 
     /// Create a purchase intent
-    pub async fn create(&self, request: &CreatePurchaseIntentRequest) -> Result<PurchaseIntent> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::PurchaseIntent> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create a purchase intent with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &CreatePurchaseIntentRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<PurchaseIntent> {
+    ) -> Result<super::PurchaseIntent> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +41,16 @@ impl PurchaseIntents {
     }
 
     /// Update a purchase intent
-    pub async fn update(&self, request: &UpdatePurchaseIntentRequest) -> Result<PurchaseIntent> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::PurchaseIntent> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update a purchase intent with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &UpdatePurchaseIntentRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<PurchaseIntent> {
+    ) -> Result<super::PurchaseIntent> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +67,16 @@ impl PurchaseIntents {
     }
 
     /// Cancel a purchase intent
-    pub async fn cancel(&self, request: &CancelPurchaseIntentRequest) -> Result<PurchaseIntent> {
+    pub async fn cancel(&self, request: &super::CancelRequest) -> Result<super::PurchaseIntent> {
         self.cancel_with_options(request, RequestOptions::default())
             .await
     }
     /// Cancel a purchase intent with per-request options.
     pub async fn cancel_with_options(
         &self,
-        request: &CancelPurchaseIntentRequest,
+        request: &super::CancelRequest,
         options: RequestOptions,
-    ) -> Result<PurchaseIntent> {
+    ) -> Result<super::PurchaseIntent> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,16 +93,16 @@ impl PurchaseIntents {
     }
 
     /// Lookup a purchase intent
-    pub async fn lookup(&self, request: &LookupPurchaseIntentRequest) -> Result<PurchaseIntent> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::PurchaseIntent> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup a purchase intent with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupPurchaseIntentRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<PurchaseIntent> {
+    ) -> Result<super::PurchaseIntent> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -124,16 +119,16 @@ impl PurchaseIntents {
     }
 
     /// List purchase intents
-    pub async fn page(&self, request: &PagePurchaseIntentsRequest) -> Result<PurchaseIntentPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// List purchase intents with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PagePurchaseIntentsRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<PurchaseIntentPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {

@@ -383,14 +383,14 @@ pub struct Shipping {
 /// Customer balances keyed by currency.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(transparent)]
-pub struct CustomerBalance(BTreeMap<String, crate::CustomerBalanceValue>);
+pub struct CustomerBalance(BTreeMap<String, crate::customer::BalanceValue>);
 
 impl CustomerBalance {
-    pub fn get(&self, currency: &str) -> Option<&crate::CustomerBalanceValue> {
+    pub fn get(&self, currency: &str) -> Option<&crate::customer::BalanceValue> {
         self.0.get(currency)
     }
 
-    pub fn iter(&self) -> impl Iterator<Item = (&String, &crate::CustomerBalanceValue)> {
+    pub fn iter(&self) -> impl Iterator<Item = (&String, &crate::customer::BalanceValue)> {
         self.0.iter()
     }
 }
@@ -398,14 +398,14 @@ impl CustomerBalance {
 /// Country capabilities keyed by lowercase country code.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(transparent)]
-pub struct CountrySpecifications(BTreeMap<String, crate::CountrySpecification>);
+pub struct CountrySpecifications(BTreeMap<String, crate::country::Specification>);
 
 impl CountrySpecifications {
-    pub fn get(&self, country_code: &str) -> Option<&crate::CountrySpecification> {
+    pub fn get(&self, country_code: &str) -> Option<&crate::country::Specification> {
         self.0.get(country_code)
     }
 
-    pub fn iter(&self) -> impl Iterator<Item = (&String, &crate::CountrySpecification)> {
+    pub fn iter(&self) -> impl Iterator<Item = (&String, &crate::country::Specification)> {
         self.0.iter()
     }
 }

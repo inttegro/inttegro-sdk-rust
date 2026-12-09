@@ -1,13 +1,8 @@
 //! Typed Inttegro API resource operations.
 
-#[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
-use crate::{
-    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
-    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
-};
 
+#[allow(unused_imports)]
+use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
 /// Operations for Inttegro upload requests.
 #[derive(Clone)]
 pub struct UploadRequests {
@@ -20,16 +15,16 @@ impl UploadRequests {
     }
 
     /// Create an upload request
-    pub async fn create(&self, request: &CreateUploadRequestRequest) -> Result<UploadRequest> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::UploadRequest> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create an upload request with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &CreateUploadRequestRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<UploadRequest> {
+    ) -> Result<super::UploadRequest> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +41,16 @@ impl UploadRequests {
     }
 
     /// Lookup an upload request
-    pub async fn lookup(&self, request: &LookupUploadRequestRequest) -> Result<UploadRequest> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::UploadRequest> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup an upload request with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupUploadRequestRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<UploadRequest> {
+    ) -> Result<super::UploadRequest> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +67,16 @@ impl UploadRequests {
     }
 
     /// Page upload requests
-    pub async fn page(&self, request: &PageUploadRequestsRequest) -> Result<UploadRequestPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page upload requests with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageUploadRequestsRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<UploadRequestPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,16 +93,16 @@ impl UploadRequests {
     }
 
     /// Cancel an upload request
-    pub async fn cancel(&self, request: &CancelUploadRequestRequest) -> Result<UploadRequest> {
+    pub async fn cancel(&self, request: &super::CancelRequest) -> Result<super::UploadRequest> {
         self.cancel_with_options(request, RequestOptions::default())
             .await
     }
     /// Cancel an upload request with per-request options.
     pub async fn cancel_with_options(
         &self,
-        request: &CancelUploadRequestRequest,
+        request: &super::CancelRequest,
         options: RequestOptions,
-    ) -> Result<UploadRequest> {
+    ) -> Result<super::UploadRequest> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -126,17 +121,17 @@ impl UploadRequests {
     /// Review an upload request attempt
     pub async fn review(
         &self,
-        request: &ReviewUploadRequestAttemptRequest,
-    ) -> Result<UploadRequest> {
+        request: &super::ReviewAttemptRequest,
+    ) -> Result<super::UploadRequest> {
         self.review_with_options(request, RequestOptions::default())
             .await
     }
     /// Review an upload request attempt with per-request options.
     pub async fn review_with_options(
         &self,
-        request: &ReviewUploadRequestAttemptRequest,
+        request: &super::ReviewAttemptRequest,
         options: RequestOptions,
-    ) -> Result<UploadRequest> {
+    ) -> Result<super::UploadRequest> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -153,7 +148,7 @@ impl UploadRequests {
     }
 
     /// Fulfill an upload request
-    pub async fn fulfill(&self, request: FulfillUploadRequest) -> Result<UploadFulfillment> {
+    pub async fn fulfill(&self, request: FulfillUploadRequest) -> Result<super::Fulfillment> {
         self.fulfill_with_options(request, RequestOptions::default())
             .await
     }
@@ -162,7 +157,7 @@ impl UploadRequests {
         &self,
         request: FulfillUploadRequest,
         options: RequestOptions,
-    ) -> Result<UploadFulfillment> {
+    ) -> Result<super::Fulfillment> {
         self.client
             .fulfill_upload(
                 "/upload_requests/upload",

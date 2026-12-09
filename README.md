@@ -11,12 +11,12 @@ inttegro = "0.6.2"
 ```
 
 ```rust,no_run
-use inttegro::order::LookupOrderRequest;
+use inttegro::order::LookupRequest;
 use inttegro::Client;
 
 # async fn example() -> inttegro::Result<()> {
 let client = Client::new(std::env::var("INTTEGRO_API_KEY").unwrap())?;
-let order = client.orders().lookup(&LookupOrderRequest {
+let order = client.orders().lookup(&LookupRequest {
     order_id: "order_...".into(),
 }).await?;
 println!("{}", order.id);

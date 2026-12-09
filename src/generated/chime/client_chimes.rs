@@ -1,13 +1,8 @@
 //! Typed Inttegro API resource operations.
 
-#[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
-use crate::{
-    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
-    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
-};
 
+#[allow(unused_imports)]
+use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
 /// Operations for Inttegro chimes.
 #[derive(Clone)]
 pub struct Chimes {
@@ -20,16 +15,16 @@ impl Chimes {
     }
 
     /// Send a Chime
-    pub async fn send(&self, request: &SendChimeRequest) -> Result<Chime> {
+    pub async fn send(&self, request: &super::SendRequest) -> Result<super::Chime> {
         self.send_with_options(request, RequestOptions::default())
             .await
     }
     /// Send a Chime with per-request options.
     pub async fn send_with_options(
         &self,
-        request: &SendChimeRequest,
+        request: &super::SendRequest,
         options: RequestOptions,
-    ) -> Result<Chime> {
+    ) -> Result<super::Chime> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +41,16 @@ impl Chimes {
     }
 
     /// Look up a Chime
-    pub async fn lookup(&self, request: &LookupChimeRequest) -> Result<Chime> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::Chime> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Look up a Chime with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupChimeRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<Chime> {
+    ) -> Result<super::Chime> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +67,16 @@ impl Chimes {
     }
 
     /// Page through Chimes
-    pub async fn page(&self, request: &PageChimesRequest) -> Result<ChimePage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page through Chimes with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageChimesRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<ChimePage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,11 +93,11 @@ impl Chimes {
     }
 
     /// Retrieve effective, non-secret Chime delivery settings.
-    pub async fn settings(&self) -> Result<ChimeSettings> {
+    pub async fn settings(&self) -> Result<super::Settings> {
         self.settings_with_options(RequestOptions::default()).await
     }
     /// Retrieve Chime delivery settings with per-request options.
-    pub async fn settings_with_options(&self, options: RequestOptions) -> Result<ChimeSettings> {
+    pub async fn settings_with_options(&self, options: RequestOptions) -> Result<super::Settings> {
         let body = serde_json::json!({});
         self.client
             .request_resource(
@@ -120,16 +115,16 @@ impl Chimes {
     }
 
     /// Schedule Chimes
-    pub async fn schedule(&self, request: &ScheduleChimeRequest) -> Result<ScheduleCreationDetail> {
+    pub async fn schedule(&self, request: &super::ScheduleRequest) -> Result<super::ScheduleCreationDetail> {
         self.schedule_with_options(request, RequestOptions::default())
             .await
     }
     /// Schedule Chimes with per-request options.
     pub async fn schedule_with_options(
         &self,
-        request: &ScheduleChimeRequest,
+        request: &super::ScheduleRequest,
         options: RequestOptions,
-    ) -> Result<ScheduleCreationDetail> {
+    ) -> Result<super::ScheduleCreationDetail> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -146,16 +141,16 @@ impl Chimes {
     }
 
     /// Broadcast Chimes
-    pub async fn broadcast(&self, request: &BroadcastRequest) -> Result<BroadcastCreationDetail> {
+    pub async fn broadcast(&self, request: &crate::broadcast::Request) -> Result<crate::broadcast::CreationDetail> {
         self.broadcast_with_options(request, RequestOptions::default())
             .await
     }
     /// Broadcast Chimes with per-request options.
     pub async fn broadcast_with_options(
         &self,
-        request: &BroadcastRequest,
+        request: &crate::broadcast::Request,
         options: RequestOptions,
-    ) -> Result<BroadcastCreationDetail> {
+    ) -> Result<crate::broadcast::CreationDetail> {
         self.client
             .request_resource(
                 RequestSpec {

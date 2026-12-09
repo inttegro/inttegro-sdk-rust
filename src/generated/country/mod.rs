@@ -1,14 +1,14 @@
 //! country API models and domain values.
 
-mod country_bank;
-pub use country_bank::*;
-mod country_bank_branch;
-pub use country_bank_branch::*;
-mod country_bank_directory;
-pub use country_bank_directory::*;
-mod country_specification;
-pub use country_specification::*;
-mod list_country_specs_request;
-pub use list_country_specs_request::*;
+mod bank;
+pub use bank::*;
+mod bank_branch;
+pub use bank_branch::*;
+mod bank_directory;
+pub use bank_directory::*;
 mod client_specifications;
 pub use client_specifications::*;
+mod list_specs_request;
+pub use list_specs_request::*;
+mod specification;
+pub use specification::*;

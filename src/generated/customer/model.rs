@@ -1,6 +1,6 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{CustomData, CustomerAddress, CustomerBalance};
+use crate::{CustomData, CustomerBalance};
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 pub struct Customer {
     pub balance: CustomerBalance,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_address: Option<CustomerAddress>,
+    pub billing_address: Option<super::Address>,
     pub created_at: crate::Timestamp,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomData>,
@@ -23,7 +23,7 @@ pub struct Customer {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub shipping_address: Option<CustomerAddress>,
+    pub shipping_address: Option<super::Address>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub suffix: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

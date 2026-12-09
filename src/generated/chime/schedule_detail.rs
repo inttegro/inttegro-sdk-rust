@@ -1,6 +1,5 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{ChimeEmailMessage, ScheduleError};
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -13,9 +12,9 @@ pub struct ScheduleDetail {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub customer_ids: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<ChimeEmailMessage>,
+    pub email: Option<super::EmailMessage>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub errors: Option<Vec<ScheduleError>>,
+    pub errors: Option<Vec<super::ScheduleError>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub executed_at: Option<crate::Timestamp>,
     pub id: String,

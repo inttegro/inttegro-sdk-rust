@@ -3,112 +3,112 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OperatingPolicyAmountRange {
+pub struct AmountRange {
     pub min: u64,
     pub max: u64,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OperatingPolicyLimits {
-    pub amount: OperatingPolicyAmountRange,
+pub struct Limits {
+    pub amount: AmountRange,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OperatingPolicyBTAgingSpecReference {
+pub struct BTAgingSpecReference {
     pub id: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OperatingPolicyBTAgingSpec {
+pub struct BTAgingSpec {
     pub id: String,
     pub t_plus: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-pub struct OperatingPolicyPaymentsCapabilitiesInput {
+pub struct PaymentsCapabilitiesInput {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub currencies: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub limits: Option<OperatingPolicyLimits>,
+    pub limits: Option<Limits>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-pub struct OperatingPolicyPayoutsCapabilitiesInput {
+pub struct PayoutsCapabilitiesInput {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub limits: Option<OperatingPolicyLimits>,
+    pub limits: Option<Limits>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub bt_aging_spec: Option<OperatingPolicyBTAgingSpecReference>,
+    pub bt_aging_spec: Option<BTAgingSpecReference>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OperatingPolicyPaymentMethodCapabilities {
+pub struct PaymentMethodCapabilities {
     pub enabled: bool,
     pub confirms_use: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-pub struct OperatingPolicyPaymentMethodsCapabilities {
+pub struct PaymentMethodsCapabilities {
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub mobile_money: Option<OperatingPolicyPaymentMethodCapabilities>,
+    pub mobile_money: Option<PaymentMethodCapabilities>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub bank_account: Option<OperatingPolicyPaymentMethodCapabilities>,
+    pub bank_account: Option<PaymentMethodCapabilities>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub motito: Option<OperatingPolicyPaymentMethodCapabilities>,
+    pub motito: Option<PaymentMethodCapabilities>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub card: Option<OperatingPolicyPaymentMethodCapabilities>,
+    pub card: Option<PaymentMethodCapabilities>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-pub struct OperatingPolicyCapabilitiesInput {
+pub struct CapabilitiesInput {
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub payments: Option<OperatingPolicyPaymentsCapabilitiesInput>,
+    pub payments: Option<PaymentsCapabilitiesInput>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub payouts: Option<OperatingPolicyPayoutsCapabilitiesInput>,
+    pub payouts: Option<PayoutsCapabilitiesInput>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub payment_methods: Option<OperatingPolicyPaymentMethodsCapabilities>,
+    pub payment_methods: Option<PaymentMethodsCapabilities>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-pub struct OperatingPolicyPaymentsCapabilities {
+pub struct PaymentsCapabilities {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub currencies: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub limits: Option<OperatingPolicyLimits>,
+    pub limits: Option<Limits>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-pub struct OperatingPolicyPayoutsCapabilities {
+pub struct PayoutsCapabilities {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub limits: Option<OperatingPolicyLimits>,
+    pub limits: Option<Limits>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub bt_aging_spec: Option<OperatingPolicyBTAgingSpec>,
+    pub bt_aging_spec: Option<BTAgingSpec>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-pub struct OperatingPolicyCapabilities {
+pub struct Capabilities {
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub payments: Option<OperatingPolicyPaymentsCapabilities>,
+    pub payments: Option<PaymentsCapabilities>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub payouts: Option<OperatingPolicyPayoutsCapabilities>,
+    pub payouts: Option<PayoutsCapabilities>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub payment_methods: Option<OperatingPolicyPaymentMethodsCapabilities>,
+    pub payment_methods: Option<PaymentMethodsCapabilities>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum OperatingPolicySourceType {
+pub enum SourceType {
     Inline,
     Template,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OperatingPolicySource {
+pub struct Source {
     #[serde(rename = "type")]
-    pub source_type: OperatingPolicySourceType,
+    pub source_type: SourceType,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -116,9 +116,9 @@ pub struct OperatingPolicySource {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct ApplicationOperatingPolicy {
-    pub capabilities: OperatingPolicyCapabilities,
-    pub source: OperatingPolicySource,
+pub struct ApplicationPolicy {
+    pub capabilities: Capabilities,
+    pub source: Source,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -129,7 +129,7 @@ pub struct OperatingPolicy {
     pub name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    pub capabilities: OperatingPolicyCapabilities,
+    pub capabilities: Capabilities,
     pub children_policy_id: String,
     pub children_policy_version: u64,
     pub created_at: crate::Timestamp,
@@ -138,38 +138,38 @@ pub struct OperatingPolicy {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OperatingPolicySelectionById {
+pub struct SelectionById {
     pub id: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct InlineOperatingPolicySelection {
-    pub capabilities: OperatingPolicyCapabilitiesInput,
+pub struct InlineSelection {
+    pub capabilities: CapabilitiesInput,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum OperatingPolicySelection {
-    ById(OperatingPolicySelectionById),
-    Inline(InlineOperatingPolicySelection),
+pub enum Selection {
+    ById(SelectionById),
+    Inline(InlineSelection),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct CreateOperatingPolicyRequest {
+pub struct CreateRequest {
     pub name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    pub capabilities: OperatingPolicyCapabilitiesInput,
+    pub capabilities: CapabilitiesInput,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct LookupOperatingPolicyRequest {
+pub struct LookupRequest {
     pub operating_policy_id: String,
 }
 
 /// Pagination parameters for listing versions of one operating policy.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct PageOperatingPoliciesRequest {
+pub struct PageRequest {
     pub operating_policy_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub number: Option<i64>,
@@ -179,7 +179,7 @@ pub struct PageOperatingPoliciesRequest {
 
 /// A page of immutable operating-policy versions, newest first.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct OperatingPolicyPage {
+pub struct Page {
     pub number: i64,
     pub size: i64,
     pub count: i64,
@@ -189,7 +189,7 @@ pub struct OperatingPolicyPage {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct UpdateOperatingPolicyRequest {
+pub struct UpdateRequest {
     pub operating_policy_id: String,
     pub expected_version: u64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -197,5 +197,5 @@ pub struct UpdateOperatingPolicyRequest {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub capabilities: Option<OperatingPolicyCapabilitiesInput>,
+    pub capabilities: Option<CapabilitiesInput>,
 }

@@ -1,6 +1,6 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{ChimeEmailMessage, ChimeRecipient, ChimeTransmission, CustomData};
+use crate::CustomData;
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -12,15 +12,15 @@ pub struct Chime {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub customer_id: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<ChimeEmailMessage>,
+    pub email: Option<super::EmailMessage>,
     pub full_message: String,
     pub id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idempotency_key: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub purpose: Option<String>,
-    pub recipient: ChimeRecipient,
+    pub recipient: super::Recipient,
     pub sender_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub transmission: Option<ChimeTransmission>,
+    pub transmission: Option<super::Transmission>,
 }

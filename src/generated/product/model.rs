@@ -1,9 +1,6 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{
-    CustomData, ProductAttribute, ProductDimensions, ProductMedia, ProductPriceSummary,
-    ProductShipment, ProductType,
-};
+use crate::CustomData;
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -11,7 +8,7 @@ use serde::{Deserialize, Serialize};
 pub struct Product {
     pub id: String,
     #[serde(rename = "type")]
-    pub r#type: ProductType,
+    pub r#type: super::Type,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
     pub name: String,
@@ -24,15 +21,15 @@ pub struct Product {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prices: Option<Vec<ProductPriceSummary>>,
+    pub prices: Option<Vec<super::PriceSummary>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub shipment: Option<ProductShipment>,
+    pub shipment: Option<super::Shipment>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub media: Option<ProductMedia>,
+    pub media: Option<super::Media>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub attributes: Option<Vec<ProductAttribute>>,
+    pub attributes: Option<Vec<super::Attribute>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub dimensions: Option<ProductDimensions>,
+    pub dimensions: Option<super::Dimensions>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomData>,
     pub active: bool,

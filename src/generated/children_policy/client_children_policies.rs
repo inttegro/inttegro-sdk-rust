@@ -1,6 +1,6 @@
 //! Children-policy API operations.
 
-use super::{ChildrenPolicy, ChildrenPolicyPage, PageChildrenPoliciesRequest};
+#[allow(unused_imports)]
 use crate::{Client, InttegroError, RequestOptions, RequestSpec, Result};
 use serde::Serialize;
 
@@ -21,16 +21,16 @@ impl ChildrenPolicies {
     }
 
     /// Retrieve the latest active children-policy version.
-    pub async fn lookup(&self) -> Result<ChildrenPolicy> {
+    pub async fn lookup(&self) -> Result<super::ChildrenPolicy> {
         self.lookup_with_options(RequestOptions::default()).await
     }
 
-    pub async fn lookup_with_options(&self, options: RequestOptions) -> Result<ChildrenPolicy> {
+    pub async fn lookup_with_options(&self, options: RequestOptions) -> Result<super::ChildrenPolicy> {
         self.lookup_request(None, options).await
     }
 
     /// Retrieve an exact immutable children-policy version.
-    pub async fn lookup_version(&self, version: u64) -> Result<ChildrenPolicy> {
+    pub async fn lookup_version(&self, version: u64) -> Result<super::ChildrenPolicy> {
         self.lookup_version_with_options(version, RequestOptions::default())
             .await
     }
@@ -39,7 +39,7 @@ impl ChildrenPolicies {
         &self,
         version: u64,
         options: RequestOptions,
-    ) -> Result<ChildrenPolicy> {
+    ) -> Result<super::ChildrenPolicy> {
         validate_version(Some(version))?;
         self.lookup_request(Some(version), options).await
     }
@@ -48,7 +48,7 @@ impl ChildrenPolicies {
         &self,
         version: Option<u64>,
         options: RequestOptions,
-    ) -> Result<ChildrenPolicy> {
+    ) -> Result<super::ChildrenPolicy> {
         let body = LookupChildrenPolicyBody { version };
         self.client
             .request_resource(
@@ -66,16 +66,16 @@ impl ChildrenPolicies {
     }
 
     /// List immutable children-policy versions, newest first.
-    pub async fn page(&self, request: &PageChildrenPoliciesRequest) -> Result<ChildrenPolicyPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn page_with_options(
         &self,
-        request: &PageChildrenPoliciesRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<ChildrenPolicyPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -103,7 +103,7 @@ fn validate_version(version: Option<u64>) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::LookupChildrenPolicyBody;
+    use super::*;
 
     #[test]
     fn lookup_body_omits_or_serializes_exact_version() {

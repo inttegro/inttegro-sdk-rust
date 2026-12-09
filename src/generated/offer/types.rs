@@ -1,10 +1,10 @@
 //! Typed Commerce offer values.
 
-use crate::{Amount, AmountParams, CustomData, CustomDataInput, Timestamp};
+use crate::{CustomData, CustomDataInput, Timestamp};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct OfferProfile {
+pub struct Profile {
     pub name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub about: Option<String>,
@@ -31,12 +31,12 @@ pub struct CouponPercentOff {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CouponAmountOffParams {
-    pub amount: AmountParams,
+    pub amount: crate::money::AmountParams,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CouponAmountOff {
-    pub amount: Amount,
+    pub amount: crate::money::Amount,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -60,7 +60,7 @@ pub struct CouponPromoDefaults {
 pub struct Coupon {
     pub id: String,
     pub code: String,
-    pub profile: OfferProfile,
+    pub profile: Profile,
     pub active: bool,
     pub benefits: Vec<CouponBenefit>,
     pub promo_defaults: CouponPromoDefaults,
@@ -78,7 +78,7 @@ pub struct Coupon {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CreateCouponRequest {
     pub code: String,
-    pub profile: OfferProfile,
+    pub profile: Profile,
     pub benefits: Vec<CouponBenefitParams>,
     pub promo_defaults: CouponPromoDefaults,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -98,7 +98,7 @@ pub type CouponActionRequest = LookupCouponRequest;
 pub struct UpdateCouponRequest {
     pub coupon_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub profile: Option<OfferProfile>,
+    pub profile: Option<Profile>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -137,12 +137,12 @@ pub enum DiscountCondition {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DiscountMinimumOrderAmountParams {
-    pub amount: AmountParams,
+    pub amount: crate::money::AmountParams,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DiscountMinimumOrderAmount {
-    pub amount: Amount,
+    pub amount: crate::money::Amount,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -200,14 +200,14 @@ pub enum DiscountBenefit {
 pub struct DiscountPercentOffParams {
     pub percentage: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub maximum_amount: Option<AmountParams>,
+    pub maximum_amount: Option<crate::money::AmountParams>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DiscountPercentOff {
     pub percentage: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub maximum_amount: Option<Amount>,
+    pub maximum_amount: Option<crate::money::Amount>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -219,20 +219,20 @@ pub enum DiscountAmountApplication {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DiscountAmountOffParams {
-    pub amount: AmountParams,
+    pub amount: crate::money::AmountParams,
     pub application: DiscountAmountApplication,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DiscountAmountOff {
-    pub amount: Amount,
+    pub amount: crate::money::Amount,
     pub application: DiscountAmountApplication,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Discount {
     pub id: String,
-    pub profile: OfferProfile,
+    pub profile: Profile,
     pub conditions: Vec<DiscountCondition>,
     pub applies_to: Vec<DiscountAppliesTo>,
     pub benefit: DiscountBenefit,
@@ -250,7 +250,7 @@ pub struct Discount {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CreateDiscountRequest {
-    pub profile: OfferProfile,
+    pub profile: Profile,
     pub conditions: Vec<DiscountConditionParams>,
     pub applies_to: Vec<DiscountAppliesTo>,
     pub benefit: DiscountBenefitParams,
@@ -277,7 +277,7 @@ pub struct AssignDiscountCatalogTarget {
 pub struct UpdateDiscountRequest {
     pub discount_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub profile: Option<OfferProfile>,
+    pub profile: Option<Profile>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -349,7 +349,7 @@ pub struct PromotionActivation {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct OfferTargetReference {
+pub struct TargetReference {
     pub id: String,
 }
 
@@ -369,16 +369,16 @@ pub struct Promotion {
     pub id: String,
     #[serde(rename = "type")]
     pub r#type: PromotionTargetType,
-    pub profile: OfferProfile,
+    pub profile: Profile,
     pub schedule: PromotionSchedule,
     pub activation: PromotionActivation,
     pub priority: i64,
     pub status: PromotionStatus,
     pub created_at: Timestamp,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub coupon: Option<OfferTargetReference>,
+    pub coupon: Option<TargetReference>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub discount: Option<OfferTargetReference>,
+    pub discount: Option<TargetReference>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomData>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -399,14 +399,14 @@ pub struct Promotion {
 pub struct CreatePromotionRequest {
     #[serde(rename = "type")]
     pub r#type: PromotionTargetType,
-    pub profile: OfferProfile,
+    pub profile: Profile,
     pub schedule: PromotionScheduleParams,
     pub activation: PromotionActivation,
     pub priority: i64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub coupon: Option<OfferTargetReference>,
+    pub coupon: Option<TargetReference>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub discount: Option<OfferTargetReference>,
+    pub discount: Option<TargetReference>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomDataInput>,
 }
@@ -422,7 +422,7 @@ pub type PromotionActionRequest = LookupPromotionRequest;
 pub struct UpdatePromotionRequest {
     pub promo_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub profile: Option<OfferProfile>,
+    pub profile: Option<Profile>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub schedule: Option<PromotionScheduleParams>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

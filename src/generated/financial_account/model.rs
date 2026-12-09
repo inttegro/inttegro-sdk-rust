@@ -1,10 +1,6 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{
-    CustomData, DoshAccount, FinancialAccountBank, FinancialAccountOwner,
-    FinancialAccountPullConfiguration, FinancialAccountPushConfiguration, FinancialAccountType,
-    FinancialAccountVerification, FinancialAccountWallet, FinancialInstitution, ResourceSupply,
-};
+use crate::{CustomData, DoshAccount, FinancialAccountVerification};
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -21,29 +17,29 @@ pub struct FinancialAccount {
     pub fingerprint: String,
     pub id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub institution: Option<FinancialInstitution>,
+    pub institution: Option<super::FinancialInstitution>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub pull_configuration: Option<FinancialAccountPullConfiguration>,
+    pub pull_configuration: Option<super::PullConfiguration>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub push_configuration: Option<FinancialAccountPushConfiguration>,
+    pub push_configuration: Option<super::PushConfiguration>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub supplied: Option<ResourceSupply>,
+    pub supplied: Option<crate::product::ResourceSupply>,
     #[serde(rename = "type")]
-    pub r#type: FinancialAccountType,
+    pub r#type: super::Type,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub verification: Option<FinancialAccountVerification>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub bank_account: Option<FinancialAccountBank>,
+    pub bank_account: Option<super::Bank>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub disconnected_at: Option<crate::Timestamp>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dosh_account: Option<DoshAccount>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub owner: Option<FinancialAccountOwner>,
+    pub owner: Option<super::Owner>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub wallet: Option<FinancialAccountWallet>,
+    pub wallet: Option<super::Wallet>,
 }

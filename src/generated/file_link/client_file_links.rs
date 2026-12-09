@@ -1,13 +1,8 @@
 //! Typed Inttegro API resource operations.
 
-#[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
-use crate::{
-    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
-    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
-};
 
+#[allow(unused_imports)]
+use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
 /// Operations for Inttegro file links.
 #[derive(Clone)]
 pub struct FileLinks {
@@ -20,16 +15,16 @@ impl FileLinks {
     }
 
     /// Create a file link
-    pub async fn create(&self, request: &CreateFileLinkRequest) -> Result<FileLinkCreation> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::Creation> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create a file link with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &CreateFileLinkRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<FileLinkCreation> {
+    ) -> Result<super::Creation> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +41,16 @@ impl FileLinks {
     }
 
     /// Lookup a file link
-    pub async fn lookup(&self, request: &LookupFileLinkRequest) -> Result<FileLink> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::FileLink> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup a file link with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupFileLinkRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<FileLink> {
+    ) -> Result<super::FileLink> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +67,16 @@ impl FileLinks {
     }
 
     /// Page file links
-    pub async fn page(&self, request: &PageFileLinksRequest) -> Result<FileLinkPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page file links with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageFileLinksRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<FileLinkPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,16 +93,16 @@ impl FileLinks {
     }
 
     /// Revoke a file link
-    pub async fn revoke(&self, request: &RevokeFileLinkRequest) -> Result<FileLink> {
+    pub async fn revoke(&self, request: &super::RevokeRequest) -> Result<super::FileLink> {
         self.revoke_with_options(request, RequestOptions::default())
             .await
     }
     /// Revoke a file link with per-request options.
     pub async fn revoke_with_options(
         &self,
-        request: &RevokeFileLinkRequest,
+        request: &super::RevokeRequest,
         options: RequestOptions,
-    ) -> Result<FileLink> {
+    ) -> Result<super::FileLink> {
         self.client
             .request_resource(
                 RequestSpec {

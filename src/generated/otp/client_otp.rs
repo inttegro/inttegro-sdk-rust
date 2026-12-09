@@ -1,13 +1,8 @@
 //! Typed Inttegro API resource operations.
 
-#[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
-use crate::{
-    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
-    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
-};
 
+#[allow(unused_imports)]
+use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
 /// Operations for Inttegro otp.
 #[derive(Clone)]
 pub struct Otp {
@@ -20,16 +15,16 @@ impl Otp {
     }
 
     /// Initiate OTP transaction
-    pub async fn initiate(&self, request: &InitiateOTPRequest) -> Result<OTPTransaction> {
+    pub async fn initiate(&self, request: &super::InitiateRequest) -> Result<super::Transaction> {
         self.initiate_with_options(request, RequestOptions::default())
             .await
     }
     /// Initiate OTP transaction with per-request options.
     pub async fn initiate_with_options(
         &self,
-        request: &InitiateOTPRequest,
+        request: &super::InitiateRequest,
         options: RequestOptions,
-    ) -> Result<OTPTransaction> {
+    ) -> Result<super::Transaction> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +41,16 @@ impl Otp {
     }
 
     /// Verify OTP token
-    pub async fn verify(&self, request: &VerifyOTPRequest) -> Result<OTPVerification> {
+    pub async fn verify(&self, request: &super::VerifyRequest) -> Result<super::Verification> {
         self.verify_with_options(request, RequestOptions::default())
             .await
     }
     /// Verify OTP token with per-request options.
     pub async fn verify_with_options(
         &self,
-        request: &VerifyOTPRequest,
+        request: &super::VerifyRequest,
         options: RequestOptions,
-    ) -> Result<OTPVerification> {
+    ) -> Result<super::Verification> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +67,16 @@ impl Otp {
     }
 
     /// Lookup OTP transaction
-    pub async fn lookup(&self, request: &LookupOTPRequest) -> Result<OTPTransaction> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::Transaction> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup OTP transaction with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupOTPRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<OTPTransaction> {
+    ) -> Result<super::Transaction> {
         self.client
             .request_resource(
                 RequestSpec {

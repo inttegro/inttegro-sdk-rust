@@ -1,6 +1,6 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{AmountParams, CustomDataInput};
+use crate::CustomDataInput;
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro request parameters.
@@ -12,5 +12,5 @@ pub struct ShippingDetailsInput {
     pub tax_code: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomDataInput>,
-    pub fee: AmountParams,
+    pub fee: crate::money::AmountParams,
 }

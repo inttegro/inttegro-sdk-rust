@@ -1,13 +1,8 @@
 //! Typed Inttegro API resource operations.
 
-#[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
-use crate::{
-    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
-    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
-};
 
+#[allow(unused_imports)]
+use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
 /// Operations for Inttegro apps.
 #[derive(Clone)]
 pub struct Apps {
@@ -20,16 +15,16 @@ impl Apps {
     }
 
     /// Create an application
-    pub async fn create(&self, request: &CreateApplicationRequest) -> Result<Application> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::Application> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create an application with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &CreateApplicationRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<Application> {
+    ) -> Result<super::Application> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,11 +41,11 @@ impl Apps {
     }
 
     /// Retrieve the authenticated application
-    pub async fn lookup(&self) -> Result<Application> {
+    pub async fn lookup(&self) -> Result<super::Application> {
         self.lookup_with_options(RequestOptions::default()).await
     }
     /// Retrieve the authenticated application with per-request options.
-    pub async fn lookup_with_options(&self, options: RequestOptions) -> Result<Application> {
+    pub async fn lookup_with_options(&self, options: RequestOptions) -> Result<super::Application> {
         let body = serde_json::json!({});
         self.client
             .request_resource(
@@ -68,7 +63,7 @@ impl Apps {
     }
 
     /// Retrieve the authenticated application's payment and payout capabilities.
-    pub async fn capabilities(&self) -> Result<ApplicationCapabilities> {
+    pub async fn capabilities(&self) -> Result<super::Capabilities> {
         self.capabilities_with_options(RequestOptions::default())
             .await
     }
@@ -77,7 +72,7 @@ impl Apps {
     pub async fn capabilities_with_options(
         &self,
         options: RequestOptions,
-    ) -> Result<ApplicationCapabilities> {
+    ) -> Result<super::Capabilities> {
         let body = serde_json::json!({});
         self.client
             .request_resource(
@@ -95,16 +90,16 @@ impl Apps {
     }
 
     /// Update the authenticated application
-    pub async fn update(&self, request: &UpdateApplicationRequest) -> Result<Application> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::Application> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update the authenticated application with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &UpdateApplicationRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<Application> {
+    ) -> Result<super::Application> {
         self.client
             .request_resource(
                 RequestSpec {

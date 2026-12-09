@@ -1,9 +1,5 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{
-    PurchaseIntentMerchant, PurchaseIntentPresentation, PurchaseIntentPrice, PurchaseIntentProduct,
-    PurchaseIntentQuantity, PurchaseIntentStatus, PurchaseIntentUsage, PurchaseIntentVariantSet,
-};
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -17,18 +13,18 @@ pub struct PurchaseIntent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub inactive_at: Option<crate::Timestamp>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub merchant: Option<PurchaseIntentMerchant>,
+    pub merchant: Option<super::Merchant>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub price: Option<PurchaseIntentPrice>,
+    pub price: Option<super::Price>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub presentation: Option<PurchaseIntentPresentation>,
+    pub presentation: Option<super::Presentation>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub product: Option<PurchaseIntentProduct>,
-    pub quantity: PurchaseIntentQuantity,
-    pub status: PurchaseIntentStatus,
+    pub product: Option<super::Product>,
+    pub quantity: super::Quantity,
+    pub status: super::Status,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<crate::Timestamp>,
-    pub usage: PurchaseIntentUsage,
+    pub usage: super::Usage,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub variant_set: Option<PurchaseIntentVariantSet>,
+    pub variant_set: Option<super::VariantSet>,
 }

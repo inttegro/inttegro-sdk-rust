@@ -1,13 +1,8 @@
 //! Typed Inttegro API resource operations.
 
-#[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
-use crate::{
-    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
-    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
-};
 
+#[allow(unused_imports)]
+use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
 /// Operations for Inttegro files.
 #[derive(Clone)]
 pub struct Files {
@@ -20,7 +15,7 @@ impl Files {
     }
 
     /// Create a file
-    pub async fn create(&self, request: CreateFileRequest) -> Result<File> {
+    pub async fn create(&self, request: CreateFileRequest) -> Result<super::File> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
@@ -29,7 +24,7 @@ impl Files {
         &self,
         request: CreateFileRequest,
         options: RequestOptions,
-    ) -> Result<File> {
+    ) -> Result<super::File> {
         self.client
             .upload_file(
                 "/files/create",
@@ -43,16 +38,16 @@ impl Files {
     }
 
     /// Lookup a file
-    pub async fn lookup(&self, request: &LookupFileRequest) -> Result<File> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::File> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup a file with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupFileRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<File> {
+    ) -> Result<super::File> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -69,16 +64,16 @@ impl Files {
     }
 
     /// Page files
-    pub async fn page(&self, request: &PageFilesRequest) -> Result<FilePage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page files with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageFilesRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<FilePage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -95,14 +90,14 @@ impl Files {
     }
 
     /// Deliver file contents
-    pub async fn contents(&self, request: &FileContentsRequest) -> Result<FileDownload> {
+    pub async fn contents(&self, request: &super::ContentsRequest) -> Result<FileDownload> {
         self.contents_with_options(request, RequestOptions::default())
             .await
     }
     /// Deliver file contents with per-request options.
     pub async fn contents_with_options(
         &self,
-        request: &FileContentsRequest,
+        request: &super::ContentsRequest,
         options: RequestOptions,
     ) -> Result<FileDownload> {
         self.client
@@ -118,16 +113,16 @@ impl Files {
     }
 
     /// Delete a file
-    pub async fn delete(&self, request: &DeleteFileRequest) -> Result<File> {
+    pub async fn delete(&self, request: &super::DeleteRequest) -> Result<super::File> {
         self.delete_with_options(request, RequestOptions::default())
             .await
     }
     /// Delete a file with per-request options.
     pub async fn delete_with_options(
         &self,
-        request: &DeleteFileRequest,
+        request: &super::DeleteRequest,
         options: RequestOptions,
-    ) -> Result<File> {
+    ) -> Result<super::File> {
         self.client
             .request_resource(
                 RequestSpec {

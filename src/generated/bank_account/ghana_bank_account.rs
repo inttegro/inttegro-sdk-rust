@@ -1,6 +1,5 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::FinancialAccountOwner;
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -8,7 +7,7 @@ use serde::{Deserialize, Serialize};
 pub struct GhanaBankAccount {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub branch: Option<String>,
-    pub holder: FinancialAccountOwner,
+    pub holder: crate::financial_account::Owner,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     pub number: String,

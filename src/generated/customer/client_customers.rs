@@ -1,13 +1,8 @@
 //! Typed Inttegro API resource operations.
 
-#[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
-use crate::{
-    BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
-    FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
-};
 
+#[allow(unused_imports)]
+use crate::{BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload, FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result};
 /// Operations for Inttegro customers.
 #[derive(Clone)]
 pub struct Customers {
@@ -20,16 +15,16 @@ impl Customers {
     }
 
     /// Create a customer
-    pub async fn create(&self, request: &CreateCustomerRequest) -> Result<Customer> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::Customer> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create a customer with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &CreateCustomerRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<Customer> {
+    ) -> Result<super::Customer> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +41,16 @@ impl Customers {
     }
 
     /// Look up a customer
-    pub async fn lookup(&self, request: &LookupCustomerRequest) -> Result<Customer> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::Customer> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Look up a customer with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupCustomerRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<Customer> {
+    ) -> Result<super::Customer> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +67,16 @@ impl Customers {
     }
 
     /// Update a customer
-    pub async fn update(&self, request: &UpdateCustomerRequest) -> Result<Customer> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::Customer> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update a customer with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &UpdateCustomerRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<Customer> {
+    ) -> Result<super::Customer> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,16 +93,16 @@ impl Customers {
     }
 
     /// Page through customers
-    pub async fn page(&self, request: &PageCustomersRequest) -> Result<CustomerPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page through customers with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageCustomersRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<CustomerPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -124,16 +119,16 @@ impl Customers {
     }
 
     /// Search customer profiles.
-    pub async fn search(&self, request: &ResourceSearchRequest) -> Result<ResourceSearchPage> {
+    pub async fn search(&self, request: &crate::search::Request) -> Result<crate::search::Page> {
         self.search_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn search_with_options(
         &self,
-        request: &ResourceSearchRequest,
+        request: &crate::search::Request,
         options: RequestOptions,
-    ) -> Result<ResourceSearchPage> {
+    ) -> Result<crate::search::Page> {
         self.client
             .request_resource(
                 RequestSpec {

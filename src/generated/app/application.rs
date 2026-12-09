@@ -1,9 +1,5 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{
-    ApplicationCapabilityProjection, ApplicationOperatingPolicy, ApplicationRelationship,
-    ApplicationSecretKey, ChildrenPolicy,
-};
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -20,13 +16,13 @@ pub struct Application {
     pub updated_at: Option<crate::Timestamp>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub archived_at: Option<crate::Timestamp>,
-    pub capabilities: ApplicationCapabilityProjection,
+    pub capabilities: super::CapabilityProjection,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub children_policy: Option<ChildrenPolicy>,
+    pub children_policy: Option<crate::children_policy::ChildrenPolicy>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub secret_key: Option<ApplicationSecretKey>,
+    pub secret_key: Option<super::SecretKey>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub relationship: Option<ApplicationRelationship>,
+    pub relationship: Option<super::Relationship>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub operating_policy: Option<ApplicationOperatingPolicy>,
+    pub operating_policy: Option<crate::operating_policy::ApplicationPolicy>,
 }
