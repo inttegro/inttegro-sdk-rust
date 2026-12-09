@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro payouts.
 #[derive(Clone)]
 pub struct Payouts {
@@ -20,16 +17,16 @@ impl Payouts {
     }
 
     /// Schedule a payout
-    pub async fn schedule(&self, request: &SchedulePayoutRequest) -> Result<Payout> {
+    pub async fn schedule(&self, request: &super::ScheduleRequest) -> Result<super::Payout> {
         self.schedule_with_options(request, RequestOptions::default())
             .await
     }
     /// Schedule a payout with per-request options.
     pub async fn schedule_with_options(
         &self,
-        request: &SchedulePayoutRequest,
+        request: &super::ScheduleRequest,
         options: RequestOptions,
-    ) -> Result<Payout> {
+    ) -> Result<super::Payout> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +43,16 @@ impl Payouts {
     }
 
     /// Lookup a payout
-    pub async fn lookup(&self, request: &LookupPayoutRequest) -> Result<Payout> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::Payout> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup a payout with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupPayoutRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<Payout> {
+    ) -> Result<super::Payout> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -74,17 +71,17 @@ impl Payouts {
     /// Set payout destinations
     pub async fn set_destinations(
         &self,
-        request: &SetPayoutDestinationsRequest,
-    ) -> Result<PayoutSettingsMutation> {
+        request: &super::SetDestinationsRequest,
+    ) -> Result<super::SettingsMutation> {
         self.set_destinations_with_options(request, RequestOptions::default())
             .await
     }
     /// Set payout destinations with per-request options.
     pub async fn set_destinations_with_options(
         &self,
-        request: &SetPayoutDestinationsRequest,
+        request: &super::SetDestinationsRequest,
         options: RequestOptions,
-    ) -> Result<PayoutSettingsMutation> {
+    ) -> Result<super::SettingsMutation> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -107,17 +104,17 @@ impl Payouts {
     /// the application's operating policy. Returns the effective payout settings.
     pub async fn set_limits(
         &self,
-        request: &SetPayoutLimitsRequest,
-    ) -> Result<PayoutSettingsMutation> {
+        request: &super::SetLimitsRequest,
+    ) -> Result<super::SettingsMutation> {
         self.set_limits_with_options(request, RequestOptions::default())
             .await
     }
     /// Updates payout limits with explicit request options.
     pub async fn set_limits_with_options(
         &self,
-        request: &SetPayoutLimitsRequest,
+        request: &super::SetLimitsRequest,
         options: RequestOptions,
-    ) -> Result<PayoutSettingsMutation> {
+    ) -> Result<super::SettingsMutation> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -140,17 +137,17 @@ impl Payouts {
     /// been created. Returns the effective payout settings.
     pub async fn set_bt_aging_spec(
         &self,
-        request: &SetPayoutBTAgingSpecRequest,
-    ) -> Result<PayoutSettingsMutation> {
+        request: &super::SetBTAgingSpecRequest,
+    ) -> Result<super::SettingsMutation> {
         self.set_bt_aging_spec_with_options(request, RequestOptions::default())
             .await
     }
     /// Selects the aging rule with explicit request options.
     pub async fn set_bt_aging_spec_with_options(
         &self,
-        request: &SetPayoutBTAgingSpecRequest,
+        request: &super::SetBTAgingSpecRequest,
         options: RequestOptions,
-    ) -> Result<PayoutSettingsMutation> {
+    ) -> Result<super::SettingsMutation> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -167,14 +164,14 @@ impl Payouts {
     }
 
     /// Get payout settings
-    pub async fn settings(&self) -> Result<PayoutSettingsLookup> {
+    pub async fn settings(&self) -> Result<super::SettingsLookup> {
         self.settings_with_options(RequestOptions::default()).await
     }
     /// Get payout settings with per-request options.
     pub async fn settings_with_options(
         &self,
         options: RequestOptions,
-    ) -> Result<PayoutSettingsLookup> {
+    ) -> Result<super::SettingsLookup> {
         let body = serde_json::json!({});
         self.client
             .request_resource(
@@ -192,14 +189,14 @@ impl Payouts {
     }
 
     /// Disable automatic payouts
-    pub async fn disable(&self) -> Result<PayoutSettingsMutation> {
+    pub async fn disable(&self) -> Result<super::SettingsMutation> {
         self.disable_with_options(RequestOptions::default()).await
     }
     /// Disable automatic payouts with per-request options.
     pub async fn disable_with_options(
         &self,
         options: RequestOptions,
-    ) -> Result<PayoutSettingsMutation> {
+    ) -> Result<super::SettingsMutation> {
         let body = serde_json::json!({});
         self.client
             .request_resource(
@@ -217,14 +214,14 @@ impl Payouts {
     }
 
     /// Enable automatic payouts
-    pub async fn enable(&self) -> Result<PayoutSettingsMutation> {
+    pub async fn enable(&self) -> Result<super::SettingsMutation> {
         self.enable_with_options(RequestOptions::default()).await
     }
     /// Enable automatic payouts with per-request options.
     pub async fn enable_with_options(
         &self,
         options: RequestOptions,
-    ) -> Result<PayoutSettingsMutation> {
+    ) -> Result<super::SettingsMutation> {
         let body = serde_json::json!({});
         self.client
             .request_resource(
@@ -242,16 +239,16 @@ impl Payouts {
     }
 
     /// Page through payouts
-    pub async fn page(&self, request: &PagePayoutsRequest) -> Result<PayoutPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page through payouts with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PagePayoutsRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<PayoutPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -268,16 +265,16 @@ impl Payouts {
     }
 
     /// Search payouts.
-    pub async fn search(&self, request: &ResourceSearchRequest) -> Result<ResourceSearchPage> {
+    pub async fn search(&self, request: &crate::search::Request) -> Result<crate::search::Page> {
         self.search_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn search_with_options(
         &self,
-        request: &ResourceSearchRequest,
+        request: &crate::search::Request,
         options: RequestOptions,
-    ) -> Result<ResourceSearchPage> {
+    ) -> Result<crate::search::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -294,16 +291,16 @@ impl Payouts {
     }
 
     /// Cancel a scheduled payout
-    pub async fn cancel(&self, request: &CancelPayoutRequest) -> Result<Payout> {
+    pub async fn cancel(&self, request: &super::CancelRequest) -> Result<super::Payout> {
         self.cancel_with_options(request, RequestOptions::default())
             .await
     }
     /// Cancel a scheduled payout with per-request options.
     pub async fn cancel_with_options(
         &self,
-        request: &CancelPayoutRequest,
+        request: &super::CancelRequest,
         options: RequestOptions,
-    ) -> Result<Payout> {
+    ) -> Result<super::Payout> {
         self.client
             .request_resource(
                 RequestSpec {

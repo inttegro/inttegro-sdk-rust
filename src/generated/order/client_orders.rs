@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro orders.
 #[derive(Clone)]
 pub struct Orders {
@@ -20,16 +17,16 @@ impl Orders {
     }
 
     /// Create a new order
-    pub async fn create(&self, request: &CreateOrderRequest) -> Result<Order> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::Order> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create a new order with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &CreateOrderRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +43,16 @@ impl Orders {
     }
 
     /// Lookup an order
-    pub async fn lookup(&self, request: &LookupOrderRequest) -> Result<Order> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::Order> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup an order with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupOrderRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +69,16 @@ impl Orders {
     }
 
     /// Update an order
-    pub async fn update(&self, request: &UpdateOrderRequest) -> Result<Order> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::Order> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update an order with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &UpdateOrderRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,16 +95,16 @@ impl Orders {
     }
 
     /// Pay for an order
-    pub async fn pay(&self, request: &PayOrderRequest) -> Result<Order> {
+    pub async fn pay(&self, request: &super::PayRequest) -> Result<super::Order> {
         self.pay_with_options(request, RequestOptions::default())
             .await
     }
     /// Pay for an order with per-request options.
     pub async fn pay_with_options(
         &self,
-        request: &PayOrderRequest,
+        request: &super::PayRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -124,16 +121,19 @@ impl Orders {
     }
 
     /// Confirm payment with token
-    pub async fn confirm_payment(&self, request: &ConfirmPaymentRequest) -> Result<Order> {
+    pub async fn confirm_payment(
+        &self,
+        request: &crate::payment::ConfirmRequest,
+    ) -> Result<super::Order> {
         self.confirm_payment_with_options(request, RequestOptions::default())
             .await
     }
     /// Confirm payment with token with per-request options.
     pub async fn confirm_payment_with_options(
         &self,
-        request: &ConfirmPaymentRequest,
+        request: &crate::payment::ConfirmRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -152,17 +152,17 @@ impl Orders {
     /// Request payment confirmation
     pub async fn request_confirmation(
         &self,
-        request: &RequestConfirmationRequest,
-    ) -> Result<Order> {
+        request: &super::RequestConfirmationRequest,
+    ) -> Result<super::Order> {
         self.request_confirmation_with_options(request, RequestOptions::default())
             .await
     }
     /// Request payment confirmation with per-request options.
     pub async fn request_confirmation_with_options(
         &self,
-        request: &RequestConfirmationRequest,
+        request: &super::RequestConfirmationRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -179,16 +179,16 @@ impl Orders {
     }
 
     /// Cancel an order
-    pub async fn cancel(&self, request: &CancelOrderRequest) -> Result<Order> {
+    pub async fn cancel(&self, request: &super::CancelRequest) -> Result<super::Order> {
         self.cancel_with_options(request, RequestOptions::default())
             .await
     }
     /// Cancel an order with per-request options.
     pub async fn cancel_with_options(
         &self,
-        request: &CancelOrderRequest,
+        request: &super::CancelRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -205,16 +205,16 @@ impl Orders {
     }
 
     /// Finalize an order
-    pub async fn finalize(&self, request: &FinalizeOrderRequest) -> Result<Order> {
+    pub async fn finalize(&self, request: &super::FinalizeRequest) -> Result<super::Order> {
         self.finalize_with_options(request, RequestOptions::default())
             .await
     }
     /// Finalize an order with per-request options.
     pub async fn finalize_with_options(
         &self,
-        request: &FinalizeOrderRequest,
+        request: &super::FinalizeRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -231,16 +231,16 @@ impl Orders {
     }
 
     /// Complete an order
-    pub async fn complete(&self, request: &CompleteOrderRequest) -> Result<Order> {
+    pub async fn complete(&self, request: &super::CompleteRequest) -> Result<super::Order> {
         self.complete_with_options(request, RequestOptions::default())
             .await
     }
     /// Complete an order with per-request options.
     pub async fn complete_with_options(
         &self,
-        request: &CompleteOrderRequest,
+        request: &super::CompleteRequest,
         options: RequestOptions,
-    ) -> Result<Order> {
+    ) -> Result<super::Order> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -259,17 +259,17 @@ impl Orders {
     /// Send an order invoice
     pub async fn send_invoice(
         &self,
-        request: &OrderDocumentDeliveryRequest,
-    ) -> Result<OrderDocumentDeliveryResult> {
+        request: &super::DocumentDeliveryRequest,
+    ) -> Result<super::DocumentDeliveryResult> {
         self.send_invoice_with_options(request, RequestOptions::default())
             .await
     }
     /// Send an order invoice with per-request options.
     pub async fn send_invoice_with_options(
         &self,
-        request: &OrderDocumentDeliveryRequest,
+        request: &super::DocumentDeliveryRequest,
         options: RequestOptions,
-    ) -> Result<OrderDocumentDeliveryResult> {
+    ) -> Result<super::DocumentDeliveryResult> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -288,17 +288,17 @@ impl Orders {
     /// Send an order receipt
     pub async fn send_receipt(
         &self,
-        request: &OrderDocumentDeliveryRequest,
-    ) -> Result<OrderDocumentDeliveryResult> {
+        request: &super::DocumentDeliveryRequest,
+    ) -> Result<super::DocumentDeliveryResult> {
         self.send_receipt_with_options(request, RequestOptions::default())
             .await
     }
     /// Send an order receipt with per-request options.
     pub async fn send_receipt_with_options(
         &self,
-        request: &OrderDocumentDeliveryRequest,
+        request: &super::DocumentDeliveryRequest,
         options: RequestOptions,
-    ) -> Result<OrderDocumentDeliveryResult> {
+    ) -> Result<super::DocumentDeliveryResult> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -315,16 +315,16 @@ impl Orders {
     }
 
     /// Page through orders
-    pub async fn page(&self, request: &PageOrdersRequest) -> Result<OrderPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page through orders with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageOrdersRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<OrderPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -341,16 +341,16 @@ impl Orders {
     }
 
     /// Search orders.
-    pub async fn search(&self, request: &ResourceSearchRequest) -> Result<ResourceSearchPage> {
+    pub async fn search(&self, request: &crate::search::Request) -> Result<crate::search::Page> {
         self.search_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn search_with_options(
         &self,
-        request: &ResourceSearchRequest,
+        request: &crate::search::Request,
         options: RequestOptions,
-    ) -> Result<ResourceSearchPage> {
+    ) -> Result<crate::search::Page> {
         self.client
             .request_resource(
                 RequestSpec {

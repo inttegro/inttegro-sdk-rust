@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro financial accounts.
 #[derive(Clone)]
 pub struct FinancialAccounts {
@@ -20,19 +17,16 @@ impl FinancialAccounts {
     }
 
     /// Create a financial account
-    pub async fn create(
-        &self,
-        request: &FinancialAccountCreateRequest,
-    ) -> Result<FinancialAccount> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::FinancialAccount> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create a financial account with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &FinancialAccountCreateRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -49,16 +43,16 @@ impl FinancialAccounts {
     }
 
     /// Lookup a financial account
-    pub async fn lookup(&self, request: &FinancialAccountIDRequest) -> Result<FinancialAccount> {
+    pub async fn lookup(&self, request: &super::IDRequest) -> Result<super::FinancialAccount> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup a financial account with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &FinancialAccountIDRequest,
+        request: &super::IDRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -75,19 +69,16 @@ impl FinancialAccounts {
     }
 
     /// Page through financial accounts
-    pub async fn page(
-        &self,
-        request: &FinancialAccountPageRequest,
-    ) -> Result<FinancialAccountPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page through financial accounts with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &FinancialAccountPageRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccountPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -104,16 +95,16 @@ impl FinancialAccounts {
     }
 
     /// Search financial accounts.
-    pub async fn search(&self, request: &ResourceSearchRequest) -> Result<ResourceSearchPage> {
+    pub async fn search(&self, request: &crate::search::Request) -> Result<crate::search::Page> {
         self.search_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn search_with_options(
         &self,
-        request: &ResourceSearchRequest,
+        request: &crate::search::Request,
         options: RequestOptions,
-    ) -> Result<ResourceSearchPage> {
+    ) -> Result<crate::search::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -130,19 +121,16 @@ impl FinancialAccounts {
     }
 
     /// Connect a financial account
-    pub async fn connect(
-        &self,
-        request: &FinancialAccountCreateRequest,
-    ) -> Result<FinancialAccount> {
+    pub async fn connect(&self, request: &super::CreateRequest) -> Result<super::FinancialAccount> {
         self.connect_with_options(request, RequestOptions::default())
             .await
     }
     /// Connect a financial account with per-request options.
     pub async fn connect_with_options(
         &self,
-        request: &FinancialAccountCreateRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -159,19 +147,16 @@ impl FinancialAccounts {
     }
 
     /// Update a financial account
-    pub async fn update(
-        &self,
-        request: &FinancialAccountUpdateRequest,
-    ) -> Result<FinancialAccount> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::FinancialAccount> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update a financial account with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &FinancialAccountUpdateRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -188,19 +173,16 @@ impl FinancialAccounts {
     }
 
     /// Enable push capability
-    pub async fn enable_push(
-        &self,
-        request: &FinancialAccountIDRequest,
-    ) -> Result<FinancialAccount> {
+    pub async fn enable_push(&self, request: &super::IDRequest) -> Result<super::FinancialAccount> {
         self.enable_push_with_options(request, RequestOptions::default())
             .await
     }
     /// Enable push capability with per-request options.
     pub async fn enable_push_with_options(
         &self,
-        request: &FinancialAccountIDRequest,
+        request: &super::IDRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -219,17 +201,17 @@ impl FinancialAccounts {
     /// Disable push capability
     pub async fn disable_push(
         &self,
-        request: &FinancialAccountDisableRequest,
-    ) -> Result<FinancialAccount> {
+        request: &super::DisableRequest,
+    ) -> Result<super::FinancialAccount> {
         self.disable_push_with_options(request, RequestOptions::default())
             .await
     }
     /// Disable push capability with per-request options.
     pub async fn disable_push_with_options(
         &self,
-        request: &FinancialAccountDisableRequest,
+        request: &super::DisableRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -248,17 +230,17 @@ impl FinancialAccounts {
     /// Disconnect a financial account
     pub async fn disconnect(
         &self,
-        request: &FinancialAccountDisableRequest,
-    ) -> Result<FinancialAccount> {
+        request: &super::DisableRequest,
+    ) -> Result<super::FinancialAccount> {
         self.disconnect_with_options(request, RequestOptions::default())
             .await
     }
     /// Disconnect a financial account with per-request options.
     pub async fn disconnect_with_options(
         &self,
-        request: &FinancialAccountDisableRequest,
+        request: &super::DisableRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -275,16 +257,16 @@ impl FinancialAccounts {
     }
 
     /// Reconnect a financial account
-    pub async fn reconnect(&self, request: &FinancialAccountIDRequest) -> Result<FinancialAccount> {
+    pub async fn reconnect(&self, request: &super::IDRequest) -> Result<super::FinancialAccount> {
         self.reconnect_with_options(request, RequestOptions::default())
             .await
     }
     /// Reconnect a financial account with per-request options.
     pub async fn reconnect_with_options(
         &self,
-        request: &FinancialAccountIDRequest,
+        request: &super::IDRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -303,17 +285,17 @@ impl FinancialAccounts {
     /// Enable pull capability
     pub async fn enable_pull(
         &self,
-        request: &FinancialAccountEnablePullRequest,
-    ) -> Result<FinancialAccount> {
+        request: &super::EnablePullRequest,
+    ) -> Result<super::FinancialAccount> {
         self.enable_pull_with_options(request, RequestOptions::default())
             .await
     }
     /// Enable pull capability with per-request options.
     pub async fn enable_pull_with_options(
         &self,
-        request: &FinancialAccountEnablePullRequest,
+        request: &super::EnablePullRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -332,17 +314,17 @@ impl FinancialAccounts {
     /// Disable pull capability
     pub async fn disable_pull(
         &self,
-        request: &FinancialAccountIDRequest,
-    ) -> Result<FinancialAccount> {
+        request: &super::IDRequest,
+    ) -> Result<super::FinancialAccount> {
         self.disable_pull_with_options(request, RequestOptions::default())
             .await
     }
     /// Disable pull capability with per-request options.
     pub async fn disable_pull_with_options(
         &self,
-        request: &FinancialAccountIDRequest,
+        request: &super::IDRequest,
         options: RequestOptions,
-    ) -> Result<FinancialAccount> {
+    ) -> Result<super::FinancialAccount> {
         self.client
             .request_resource(
                 RequestSpec {

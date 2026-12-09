@@ -1,10 +1,9 @@
-use inttegro::children_policy::{ChildrenPolicyPage, PageChildrenPoliciesRequest};
-use inttegro::operating_policy::{OperatingPolicyPage, PageOperatingPoliciesRequest};
+use inttegro::{children_policy, operating_policy};
 
 #[test]
 fn policy_page_requests_and_responses_use_version_history_shape() {
     assert_eq!(
-        serde_json::to_value(PageChildrenPoliciesRequest {
+        serde_json::to_value(children_policy::PageRequest {
             number: Some(0),
             size: Some(20),
         })
@@ -12,7 +11,7 @@ fn policy_page_requests_and_responses_use_version_history_shape() {
         serde_json::json!({"number": 0, "size": 20})
     );
     assert_eq!(
-        serde_json::to_value(PageOperatingPoliciesRequest {
+        serde_json::to_value(operating_policy::PageRequest {
             operating_policy_id: "op_1".into(),
             number: None,
             size: Some(10),
@@ -21,22 +20,22 @@ fn policy_page_requests_and_responses_use_version_history_shape() {
         serde_json::json!({"operating_policy_id": "op_1", "size": 10})
     );
 
-    let children_page: ChildrenPolicyPage = serde_json::from_value(serde_json::json!({
+    let children_page: children_policy::Page = serde_json::from_value(serde_json::json!({
         "number": 0,
         "size": 20,
         "count": 1,
         "total": 2,
         "has_more": true,
-        "versions": [children_policy(2)],
+        "versions": [children_policy_fixture(2)],
     }))
     .unwrap();
-    let operating_page: OperatingPolicyPage = serde_json::from_value(serde_json::json!({
+    let operating_page: operating_policy::Page = serde_json::from_value(serde_json::json!({
         "number": 0,
         "size": 20,
         "count": 1,
         "total": 1,
         "has_more": false,
-        "versions": [operating_policy(1)],
+        "versions": [operating_policy_fixture(1)],
     }))
     .unwrap();
 
@@ -48,13 +47,13 @@ fn policy_page_requests_and_responses_use_version_history_shape() {
 
 #[test]
 fn policy_aging_specs_expose_id() {
-    let children: inttegro::children_policy::ChildrenPolicyBTAgingSpec =
+    let children: inttegro::children_policy::BTAgingSpec =
         serde_json::from_value(serde_json::json!({
             "id": "bt_aging_spec_immediate",
             "t_plus": "0h"
         }))
         .unwrap();
-    let operating: inttegro::operating_policy::OperatingPolicyBTAgingSpec =
+    let operating: inttegro::operating_policy::BTAgingSpec =
         serde_json::from_value(serde_json::json!({
             "id": "bt_aging_spec_168_hourly",
             "t_plus": "168h"
@@ -65,7 +64,7 @@ fn policy_aging_specs_expose_id() {
     assert_eq!(operating.id, "bt_aging_spec_168_hourly");
 }
 
-fn children_policy(version: u64) -> serde_json::Value {
+fn children_policy_fixture(version: u64) -> serde_json::Value {
     serde_json::json!({
         "id": "cp_1",
         "version": version,
@@ -78,7 +77,7 @@ fn children_policy(version: u64) -> serde_json::Value {
     })
 }
 
-fn operating_policy(version: u64) -> serde_json::Value {
+fn operating_policy_fixture(version: u64) -> serde_json::Value {
     serde_json::json!({
         "id": "op_1",
         "version": version,

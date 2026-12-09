@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro keys.
 #[derive(Clone)]
 pub struct Keys {
@@ -20,16 +17,16 @@ impl Keys {
     }
 
     /// Generate a secret key
-    pub async fn generate(&self, request: &GenerateSecretKeyRequest) -> Result<GeneratedSecretKey> {
+    pub async fn generate(&self, request: &super::GenerateRequest) -> Result<super::Generated> {
         self.generate_with_options(request, RequestOptions::default())
             .await
     }
     /// Generate a secret key with per-request options.
     pub async fn generate_with_options(
         &self,
-        request: &GenerateSecretKeyRequest,
+        request: &super::GenerateRequest,
         options: RequestOptions,
-    ) -> Result<GeneratedSecretKey> {
+    ) -> Result<super::Generated> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +43,16 @@ impl Keys {
     }
 
     /// Page secret keys
-    pub async fn page(&self, request: &PageSecretKeysRequest) -> Result<SecretKeyPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page secret keys with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageSecretKeysRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<SecretKeyPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +69,16 @@ impl Keys {
     }
 
     /// Retrieve a secret key
-    pub async fn lookup(&self, request: &LookupSecretKeyRequest) -> Result<SecretKey> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::SecretKey> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Retrieve a secret key with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupSecretKeyRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<SecretKey> {
+    ) -> Result<super::SecretKey> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,16 +95,16 @@ impl Keys {
     }
 
     /// Update a secret key
-    pub async fn update(&self, request: &UpdateSecretKeyRequest) -> Result<SecretKey> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::SecretKey> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update a secret key with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &UpdateSecretKeyRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<SecretKey> {
+    ) -> Result<super::SecretKey> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -124,16 +121,16 @@ impl Keys {
     }
 
     /// Revoke a secret key
-    pub async fn destroy(&self, request: &DestroySecretKeyRequest) -> Result<SecretKey> {
+    pub async fn destroy(&self, request: &super::DestroyRequest) -> Result<super::SecretKey> {
         self.destroy_with_options(request, RequestOptions::default())
             .await
     }
     /// Revoke a secret key with per-request options.
     pub async fn destroy_with_options(
         &self,
-        request: &DestroySecretKeyRequest,
+        request: &super::DestroyRequest,
         options: RequestOptions,
-    ) -> Result<SecretKey> {
+    ) -> Result<super::SecretKey> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -150,16 +147,16 @@ impl Keys {
     }
 
     /// Retrieve secret key usage
-    pub async fn usage(&self, request: &SecretKeyUsageRequest) -> Result<SecretKeyUsage> {
+    pub async fn usage(&self, request: &super::UsageRequest) -> Result<super::Usage> {
         self.usage_with_options(request, RequestOptions::default())
             .await
     }
     /// Retrieve secret key usage with per-request options.
     pub async fn usage_with_options(
         &self,
-        request: &SecretKeyUsageRequest,
+        request: &super::UsageRequest,
         options: RequestOptions,
-    ) -> Result<SecretKeyUsage> {
+    ) -> Result<super::Usage> {
         self.client
             .request_resource(
                 RequestSpec {

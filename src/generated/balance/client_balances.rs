@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro balances.
 #[derive(Clone)]
 pub struct Balances {

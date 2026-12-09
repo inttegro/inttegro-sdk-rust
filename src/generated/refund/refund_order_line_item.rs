@@ -5,26 +5,26 @@ use serde::{Deserialize, Serialize};
 /// Immutable order-line snapshot attached to a refund.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
-pub enum RefundOrderLineItem {
+pub enum OrderLineItem {
     Product {
         id: String,
         quantity: i64,
-        product: RefundOrderLineItemProduct,
+        product: OrderLineItemProduct,
     },
     Fee {
         id: String,
-        fee: RefundOrderLineItemAdjustment,
+        fee: OrderLineItemAdjustment,
     },
     Shipping {
         id: String,
-        shipping: RefundOrderLineItemAdjustment,
+        shipping: OrderLineItemAdjustment,
     },
 }
 
 /// Product identity captured for a refunded product line.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct RefundOrderLineItemProduct {
+pub struct OrderLineItemProduct {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     pub name: String,
@@ -33,7 +33,7 @@ pub struct RefundOrderLineItemProduct {
 /// Descriptive fields captured for a refunded fee or shipping line.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct RefundOrderLineItemAdjustment {
+pub struct OrderLineItemAdjustment {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

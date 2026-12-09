@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro schedules.
 #[derive(Clone)]
 pub struct Schedules {
@@ -20,16 +17,19 @@ impl Schedules {
     }
 
     /// Look up a scheduled Chime
-    pub async fn lookup(&self, request: &LookupScheduleRequest) -> Result<ScheduleDetail> {
+    pub async fn lookup(
+        &self,
+        request: &super::LookupScheduleRequest,
+    ) -> Result<super::ScheduleDetail> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Look up a scheduled Chime with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupScheduleRequest,
+        request: &super::LookupScheduleRequest,
         options: RequestOptions,
-    ) -> Result<ScheduleDetail> {
+    ) -> Result<super::ScheduleDetail> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +46,19 @@ impl Schedules {
     }
 
     /// Cancel a scheduled Chime
-    pub async fn cancel(&self, request: &CancelScheduleRequest) -> Result<ScheduleCancelDetail> {
+    pub async fn cancel(
+        &self,
+        request: &super::CancelScheduleRequest,
+    ) -> Result<super::ScheduleCancelDetail> {
         self.cancel_with_options(request, RequestOptions::default())
             .await
     }
     /// Cancel a scheduled Chime with per-request options.
     pub async fn cancel_with_options(
         &self,
-        request: &CancelScheduleRequest,
+        request: &super::CancelScheduleRequest,
         options: RequestOptions,
-    ) -> Result<ScheduleCancelDetail> {
+    ) -> Result<super::ScheduleCancelDetail> {
         self.client
             .request_resource(
                 RequestSpec {

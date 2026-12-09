@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro payment methods.
 #[derive(Clone)]
 pub struct PaymentMethods {
@@ -22,17 +19,17 @@ impl PaymentMethods {
     /// Tokenize a payment method
     pub async fn tokenize(
         &self,
-        request: &TokenizeMobileMoneyPaymentMethodRequest,
-    ) -> Result<PaymentMethod> {
+        request: &super::TokenizeMobileMoneyRequest,
+    ) -> Result<super::PaymentMethod> {
         self.tokenize_with_options(request, RequestOptions::default())
             .await
     }
     /// Tokenize a payment method with per-request options.
     pub async fn tokenize_with_options(
         &self,
-        request: &TokenizeMobileMoneyPaymentMethodRequest,
+        request: &super::TokenizeMobileMoneyRequest,
         options: RequestOptions,
-    ) -> Result<PaymentMethod> {
+    ) -> Result<super::PaymentMethod> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -49,16 +46,16 @@ impl PaymentMethods {
     }
 
     /// Lookup a payment method
-    pub async fn lookup(&self, request: &LookupPaymentMethodRequest) -> Result<PaymentMethod> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::PaymentMethod> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup a payment method with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupPaymentMethodRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<PaymentMethod> {
+    ) -> Result<super::PaymentMethod> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -75,16 +72,16 @@ impl PaymentMethods {
     }
 
     /// Page payment methods
-    pub async fn page(&self, request: &PaymentMethodPageRequest) -> Result<PaymentMethodPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page payment methods with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PaymentMethodPageRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<PaymentMethodPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -101,16 +98,16 @@ impl PaymentMethods {
     }
 
     /// Update a payment method
-    pub async fn update(&self, request: &UpdatePaymentMethodRequest) -> Result<PaymentMethod> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::PaymentMethod> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update a payment method with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &UpdatePaymentMethodRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<PaymentMethod> {
+    ) -> Result<super::PaymentMethod> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -127,16 +124,16 @@ impl PaymentMethods {
     }
 
     /// Activate a payment method
-    pub async fn activate(&self, request: &ActivatePaymentMethodRequest) -> Result<PaymentMethod> {
+    pub async fn activate(&self, request: &super::ActivateRequest) -> Result<super::PaymentMethod> {
         self.activate_with_options(request, RequestOptions::default())
             .await
     }
     /// Activate a payment method with per-request options.
     pub async fn activate_with_options(
         &self,
-        request: &ActivatePaymentMethodRequest,
+        request: &super::ActivateRequest,
         options: RequestOptions,
-    ) -> Result<PaymentMethod> {
+    ) -> Result<super::PaymentMethod> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -155,17 +152,17 @@ impl PaymentMethods {
     /// Deactivate a payment method
     pub async fn deactivate(
         &self,
-        request: &DisactivatePaymentMethodRequest,
-    ) -> Result<PaymentMethod> {
+        request: &super::DisactivateRequest,
+    ) -> Result<super::PaymentMethod> {
         self.deactivate_with_options(request, RequestOptions::default())
             .await
     }
     /// Deactivate a payment method with per-request options.
     pub async fn deactivate_with_options(
         &self,
-        request: &DisactivatePaymentMethodRequest,
+        request: &super::DisactivateRequest,
         options: RequestOptions,
-    ) -> Result<PaymentMethod> {
+    ) -> Result<super::PaymentMethod> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -182,16 +179,16 @@ impl PaymentMethods {
     }
 
     /// Archive a payment method
-    pub async fn archive(&self, request: &ArchivePaymentMethodRequest) -> Result<PaymentMethod> {
+    pub async fn archive(&self, request: &super::ArchiveRequest) -> Result<super::PaymentMethod> {
         self.archive_with_options(request, RequestOptions::default())
             .await
     }
     /// Archive a payment method with per-request options.
     pub async fn archive_with_options(
         &self,
-        request: &ArchivePaymentMethodRequest,
+        request: &super::ArchiveRequest,
         options: RequestOptions,
-    ) -> Result<PaymentMethod> {
+    ) -> Result<super::PaymentMethod> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -210,17 +207,17 @@ impl PaymentMethods {
     /// Unarchive a payment method
     pub async fn unarchive(
         &self,
-        request: &UnarchivePaymentMethodRequest,
-    ) -> Result<PaymentMethod> {
+        request: &super::UnarchiveRequest,
+    ) -> Result<super::PaymentMethod> {
         self.unarchive_with_options(request, RequestOptions::default())
             .await
     }
     /// Unarchive a payment method with per-request options.
     pub async fn unarchive_with_options(
         &self,
-        request: &UnarchivePaymentMethodRequest,
+        request: &super::UnarchiveRequest,
         options: RequestOptions,
-    ) -> Result<PaymentMethod> {
+    ) -> Result<super::PaymentMethod> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -237,14 +234,11 @@ impl PaymentMethods {
     }
 
     /// Get payment method settings
-    pub async fn settings(&self) -> Result<PaymentMethodSettings> {
+    pub async fn settings(&self) -> Result<super::Settings> {
         self.settings_with_options(RequestOptions::default()).await
     }
     /// Get payment method settings with per-request options.
-    pub async fn settings_with_options(
-        &self,
-        options: RequestOptions,
-    ) -> Result<PaymentMethodSettings> {
+    pub async fn settings_with_options(&self, options: RequestOptions) -> Result<super::Settings> {
         let body = serde_json::json!({});
         self.client
             .request_resource(

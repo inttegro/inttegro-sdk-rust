@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro broadcasts.
 #[derive(Clone)]
 pub struct Broadcasts {
@@ -20,16 +17,16 @@ impl Broadcasts {
     }
 
     /// Look up a broadcast
-    pub async fn lookup(&self, request: &LookupBroadcastRequest) -> Result<BroadcastDetail> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::Detail> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Look up a broadcast with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupBroadcastRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<BroadcastDetail> {
+    ) -> Result<super::Detail> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +43,16 @@ impl Broadcasts {
     }
 
     /// Cancel a broadcast
-    pub async fn cancel(&self, request: &CancelBroadcastRequest) -> Result<BroadcastDetail> {
+    pub async fn cancel(&self, request: &super::CancelRequest) -> Result<super::Detail> {
         self.cancel_with_options(request, RequestOptions::default())
             .await
     }
     /// Cancel a broadcast with per-request options.
     pub async fn cancel_with_options(
         &self,
-        request: &CancelBroadcastRequest,
+        request: &super::CancelRequest,
         options: RequestOptions,
-    ) -> Result<BroadcastDetail> {
+    ) -> Result<super::Detail> {
         self.client
             .request_resource(
                 RequestSpec {

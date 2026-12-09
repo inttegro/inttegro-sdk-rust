@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro products.
 #[derive(Clone)]
 pub struct Products {
@@ -20,16 +17,16 @@ impl Products {
     }
 
     /// Create a product
-    pub async fn create(&self, request: &CreateProductRequest) -> Result<Product> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::Product> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create a product with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &CreateProductRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<Product> {
+    ) -> Result<super::Product> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +43,19 @@ impl Products {
     }
 
     /// Add a price to a product
-    pub async fn add_price(&self, request: &AddProductPriceRequest) -> Result<CatalogPrice> {
+    pub async fn add_price(
+        &self,
+        request: &super::AddPriceRequest,
+    ) -> Result<crate::price::CatalogPrice> {
         self.add_price_with_options(request, RequestOptions::default())
             .await
     }
     /// Add a price to a product with per-request options.
     pub async fn add_price_with_options(
         &self,
-        request: &AddProductPriceRequest,
+        request: &super::AddPriceRequest,
         options: RequestOptions,
-    ) -> Result<CatalogPrice> {
+    ) -> Result<crate::price::CatalogPrice> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +72,16 @@ impl Products {
     }
 
     /// Lookup a product
-    pub async fn lookup(&self, request: &LookupProductRequest) -> Result<Product> {
+    pub async fn lookup(&self, request: &super::LookupRequest) -> Result<super::Product> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Lookup a product with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &LookupProductRequest,
+        request: &super::LookupRequest,
         options: RequestOptions,
-    ) -> Result<Product> {
+    ) -> Result<super::Product> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,16 +98,16 @@ impl Products {
     }
 
     /// Update a product
-    pub async fn update(&self, request: &UpdateProductRequest) -> Result<Product> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::Product> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update a product with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &UpdateProductRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<Product> {
+    ) -> Result<super::Product> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -124,16 +124,16 @@ impl Products {
     }
 
     /// Publish a product
-    pub async fn publish(&self, request: &ProductActionRequest) -> Result<Product> {
+    pub async fn publish(&self, request: &super::ActionRequest) -> Result<super::Product> {
         self.publish_with_options(request, RequestOptions::default())
             .await
     }
     /// Publish a product with per-request options.
     pub async fn publish_with_options(
         &self,
-        request: &ProductActionRequest,
+        request: &super::ActionRequest,
         options: RequestOptions,
-    ) -> Result<Product> {
+    ) -> Result<super::Product> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -150,16 +150,16 @@ impl Products {
     }
 
     /// Unpublish a product
-    pub async fn unpublish(&self, request: &ProductActionRequest) -> Result<Product> {
+    pub async fn unpublish(&self, request: &super::ActionRequest) -> Result<super::Product> {
         self.unpublish_with_options(request, RequestOptions::default())
             .await
     }
     /// Unpublish a product with per-request options.
     pub async fn unpublish_with_options(
         &self,
-        request: &ProductActionRequest,
+        request: &super::ActionRequest,
         options: RequestOptions,
-    ) -> Result<Product> {
+    ) -> Result<super::Product> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -176,16 +176,16 @@ impl Products {
     }
 
     /// Archive a product
-    pub async fn archive(&self, request: &ProductActionRequest) -> Result<Product> {
+    pub async fn archive(&self, request: &super::ActionRequest) -> Result<super::Product> {
         self.archive_with_options(request, RequestOptions::default())
             .await
     }
     /// Archive a product with per-request options.
     pub async fn archive_with_options(
         &self,
-        request: &ProductActionRequest,
+        request: &super::ActionRequest,
         options: RequestOptions,
-    ) -> Result<Product> {
+    ) -> Result<super::Product> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -202,16 +202,16 @@ impl Products {
     }
 
     /// Page through products
-    pub async fn page(&self, request: &PageProductsRequest) -> Result<ProductPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page through products with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageProductsRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<ProductPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -228,16 +228,16 @@ impl Products {
     }
 
     /// Search products.
-    pub async fn search(&self, request: &ResourceSearchRequest) -> Result<ResourceSearchPage> {
+    pub async fn search(&self, request: &crate::search::Request) -> Result<crate::search::Page> {
         self.search_with_options(request, RequestOptions::default())
             .await
     }
 
     pub async fn search_with_options(
         &self,
-        request: &ResourceSearchRequest,
+        request: &crate::search::Request,
         options: RequestOptions,
-    ) -> Result<ResourceSearchPage> {
+    ) -> Result<crate::search::Page> {
         self.client
             .request_resource(
                 RequestSpec {

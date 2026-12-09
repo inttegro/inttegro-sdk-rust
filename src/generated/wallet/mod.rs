@@ -2,5 +2,5 @@
 
 mod mobile_money_network;
 pub use mobile_money_network::*;
-mod wallet_type;
-pub use wallet_type::*;
+mod type_;
+pub use type_::*;

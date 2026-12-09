@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro file references.
 #[derive(Clone)]
 pub struct FileReferences {
@@ -22,17 +19,17 @@ impl FileReferences {
     /// Reconcile file references
     pub async fn reconcile(
         &self,
-        request: &FileReferenceReconcileRequest,
-    ) -> Result<FileReferenceReconciliation> {
+        request: &super::FileReferenceReconcileRequest,
+    ) -> Result<super::FileReferenceReconciliation> {
         self.reconcile_with_options(request, RequestOptions::default())
             .await
     }
     /// Reconcile file references with per-request options.
     pub async fn reconcile_with_options(
         &self,
-        request: &FileReferenceReconcileRequest,
+        request: &super::FileReferenceReconcileRequest,
         options: RequestOptions,
-    ) -> Result<FileReferenceReconciliation> {
+    ) -> Result<super::FileReferenceReconciliation> {
         self.client
             .request_resource(
                 RequestSpec {

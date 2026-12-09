@@ -1,30 +1,28 @@
 use inttegro::purchase_intent::{
-    CreatePurchaseIntentPresentation, CreatePurchaseIntentPresentationBuyPage,
-    CreatePurchaseIntentPresentationBuyPageText, CreatePurchaseIntentRequest,
-    CreatePurchaseIntentRequestQuantity, PurchaseIntent, UpdatePurchaseIntentPresentation,
-    UpdatePurchaseIntentPresentationBuyPage, UpdatePurchaseIntentPresentationBuyPageText,
-    UpdatePurchaseIntentRequest,
+    CreatePresentation, CreatePresentationBuyPage, CreatePresentationBuyPageText, CreateRequest,
+    CreateRequestQuantity, PurchaseIntent, UpdatePresentation, UpdatePresentationBuyPage,
+    UpdatePresentationBuyPageText, UpdateRequest,
 };
 
 #[test]
 fn purchase_intent_presentation_serializes_and_decodes() {
-    let request = CreatePurchaseIntentRequest {
+    let request = CreateRequest {
         product: None,
         product_id: Some("prod_123".into()),
         price: None,
         price_id: Some("pr_123".into()),
         usage: None,
         expires_at: None,
-        presentation: Some(CreatePurchaseIntentPresentation {
-            buy_page: CreatePurchaseIntentPresentationBuyPage {
-                text: CreatePurchaseIntentPresentationBuyPageText {
+        presentation: Some(CreatePresentation {
+            buy_page: CreatePresentationBuyPage {
+                text: CreatePresentationBuyPageText {
                     checkout_section_title: None,
                     amount_field_label: Some("Your contribution".into()),
                     primary_action_label: None,
                 },
             },
         }),
-        quantity: CreatePurchaseIntentRequestQuantity { max: None, min: 1 },
+        quantity: CreateRequestQuantity { max: None, min: 1 },
     };
     let encoded = serde_json::to_value(request).expect("serialize request");
     assert_eq!(
@@ -55,15 +53,15 @@ fn purchase_intent_presentation_serializes_and_decodes() {
         Some("Support this cause")
     );
 
-    let update = UpdatePurchaseIntentRequest {
+    let update = UpdateRequest {
         expires_at: None,
         id: Some("sale_123".into()),
         quantity: None,
         purchase_intent_id: None,
         reactivate: None,
-        presentation: Some(UpdatePurchaseIntentPresentation {
-            buy_page: UpdatePurchaseIntentPresentationBuyPage {
-                text: UpdatePurchaseIntentPresentationBuyPageText {
+        presentation: Some(UpdatePresentation {
+            buy_page: UpdatePresentationBuyPage {
+                text: UpdatePresentationBuyPageText {
                     checkout_section_title: Some(Some("Contribute now".into())),
                     amount_field_label: Some(None),
                     primary_action_label: None,

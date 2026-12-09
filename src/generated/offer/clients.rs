@@ -1,8 +1,6 @@
 //! Typed coupon, discount, and promotion operations.
 
-use super::*;
 use crate::{Client, RequestOptions, RequestSpec, Result};
-
 macro_rules! resource_call {
     ($self:ident, $request:ident, $options:ident, $path:literal, $operation:literal, $field:literal, $output:ty) => {
         $self
@@ -30,15 +28,15 @@ impl Coupons {
     pub(crate) fn new(client: Client) -> Self {
         Self { client }
     }
-    pub async fn create(&self, request: &CreateCouponRequest) -> Result<Coupon> {
+    pub async fn create(&self, request: &super::CreateCouponRequest) -> Result<super::Coupon> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn create_with_options(
         &self,
-        request: &CreateCouponRequest,
+        request: &super::CreateCouponRequest,
         options: RequestOptions,
-    ) -> Result<Coupon> {
+    ) -> Result<super::Coupon> {
         resource_call!(
             self,
             request,
@@ -49,15 +47,15 @@ impl Coupons {
             Coupon
         )
     }
-    pub async fn lookup(&self, request: &LookupCouponRequest) -> Result<Coupon> {
+    pub async fn lookup(&self, request: &super::LookupCouponRequest) -> Result<super::Coupon> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn lookup_with_options(
         &self,
-        request: &LookupCouponRequest,
+        request: &super::LookupCouponRequest,
         options: RequestOptions,
-    ) -> Result<Coupon> {
+    ) -> Result<super::Coupon> {
         resource_call!(
             self,
             request,
@@ -68,15 +66,15 @@ impl Coupons {
             Coupon
         )
     }
-    pub async fn update(&self, request: &UpdateCouponRequest) -> Result<Coupon> {
+    pub async fn update(&self, request: &super::UpdateCouponRequest) -> Result<super::Coupon> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn update_with_options(
         &self,
-        request: &UpdateCouponRequest,
+        request: &super::UpdateCouponRequest,
         options: RequestOptions,
-    ) -> Result<Coupon> {
+    ) -> Result<super::Coupon> {
         resource_call!(
             self,
             request,
@@ -87,15 +85,15 @@ impl Coupons {
             Coupon
         )
     }
-    pub async fn page(&self, request: &PageCouponsRequest) -> Result<CouponPage> {
+    pub async fn page(&self, request: &super::PageCouponsRequest) -> Result<super::CouponPage> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn page_with_options(
         &self,
-        request: &PageCouponsRequest,
+        request: &super::PageCouponsRequest,
         options: RequestOptions,
-    ) -> Result<CouponPage> {
+    ) -> Result<super::CouponPage> {
         resource_call!(
             self,
             request,
@@ -106,15 +104,15 @@ impl Coupons {
             CouponPage
         )
     }
-    pub async fn archive(&self, request: &CouponActionRequest) -> Result<Coupon> {
+    pub async fn archive(&self, request: &super::CouponActionRequest) -> Result<super::Coupon> {
         self.archive_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn archive_with_options(
         &self,
-        request: &CouponActionRequest,
+        request: &super::CouponActionRequest,
         options: RequestOptions,
-    ) -> Result<Coupon> {
+    ) -> Result<super::Coupon> {
         resource_call!(
             self,
             request,
@@ -135,15 +133,15 @@ impl Discounts {
     pub(crate) fn new(client: Client) -> Self {
         Self { client }
     }
-    pub async fn create(&self, request: &CreateDiscountRequest) -> Result<Discount> {
+    pub async fn create(&self, request: &super::CreateDiscountRequest) -> Result<super::Discount> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn create_with_options(
         &self,
-        request: &CreateDiscountRequest,
+        request: &super::CreateDiscountRequest,
         options: RequestOptions,
-    ) -> Result<Discount> {
+    ) -> Result<super::Discount> {
         resource_call!(
             self,
             request,
@@ -154,15 +152,15 @@ impl Discounts {
             Discount
         )
     }
-    pub async fn lookup(&self, request: &LookupDiscountRequest) -> Result<Discount> {
+    pub async fn lookup(&self, request: &super::LookupDiscountRequest) -> Result<super::Discount> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn lookup_with_options(
         &self,
-        request: &LookupDiscountRequest,
+        request: &super::LookupDiscountRequest,
         options: RequestOptions,
-    ) -> Result<Discount> {
+    ) -> Result<super::Discount> {
         resource_call!(
             self,
             request,
@@ -173,15 +171,15 @@ impl Discounts {
             Discount
         )
     }
-    pub async fn update(&self, request: &UpdateDiscountRequest) -> Result<Discount> {
+    pub async fn update(&self, request: &super::UpdateDiscountRequest) -> Result<super::Discount> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn update_with_options(
         &self,
-        request: &UpdateDiscountRequest,
+        request: &super::UpdateDiscountRequest,
         options: RequestOptions,
-    ) -> Result<Discount> {
+    ) -> Result<super::Discount> {
         resource_call!(
             self,
             request,
@@ -192,15 +190,15 @@ impl Discounts {
             Discount
         )
     }
-    pub async fn page(&self, request: &PageDiscountsRequest) -> Result<DiscountPage> {
+    pub async fn page(&self, request: &super::PageDiscountsRequest) -> Result<super::DiscountPage> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn page_with_options(
         &self,
-        request: &PageDiscountsRequest,
+        request: &super::PageDiscountsRequest,
         options: RequestOptions,
-    ) -> Result<DiscountPage> {
+    ) -> Result<super::DiscountPage> {
         resource_call!(
             self,
             request,
@@ -211,15 +209,15 @@ impl Discounts {
             DiscountPage
         )
     }
-    pub async fn archive(&self, request: &DiscountActionRequest) -> Result<Discount> {
+    pub async fn archive(&self, request: &super::DiscountActionRequest) -> Result<super::Discount> {
         self.archive_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn archive_with_options(
         &self,
-        request: &DiscountActionRequest,
+        request: &super::DiscountActionRequest,
         options: RequestOptions,
-    ) -> Result<Discount> {
+    ) -> Result<super::Discount> {
         resource_call!(
             self,
             request,
@@ -240,15 +238,18 @@ impl Promotions {
     pub(crate) fn new(client: Client) -> Self {
         Self { client }
     }
-    pub async fn create(&self, request: &CreatePromotionRequest) -> Result<Promotion> {
+    pub async fn create(
+        &self,
+        request: &super::CreatePromotionRequest,
+    ) -> Result<super::Promotion> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn create_with_options(
         &self,
-        request: &CreatePromotionRequest,
+        request: &super::CreatePromotionRequest,
         options: RequestOptions,
-    ) -> Result<Promotion> {
+    ) -> Result<super::Promotion> {
         resource_call!(
             self,
             request,
@@ -259,15 +260,18 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn lookup(&self, request: &LookupPromotionRequest) -> Result<Promotion> {
+    pub async fn lookup(
+        &self,
+        request: &super::LookupPromotionRequest,
+    ) -> Result<super::Promotion> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn lookup_with_options(
         &self,
-        request: &LookupPromotionRequest,
+        request: &super::LookupPromotionRequest,
         options: RequestOptions,
-    ) -> Result<Promotion> {
+    ) -> Result<super::Promotion> {
         resource_call!(
             self,
             request,
@@ -278,15 +282,18 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn update(&self, request: &UpdatePromotionRequest) -> Result<Promotion> {
+    pub async fn update(
+        &self,
+        request: &super::UpdatePromotionRequest,
+    ) -> Result<super::Promotion> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn update_with_options(
         &self,
-        request: &UpdatePromotionRequest,
+        request: &super::UpdatePromotionRequest,
         options: RequestOptions,
-    ) -> Result<Promotion> {
+    ) -> Result<super::Promotion> {
         resource_call!(
             self,
             request,
@@ -297,15 +304,18 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn page(&self, request: &PagePromotionsRequest) -> Result<PromotionPage> {
+    pub async fn page(
+        &self,
+        request: &super::PagePromotionsRequest,
+    ) -> Result<super::PromotionPage> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn page_with_options(
         &self,
-        request: &PagePromotionsRequest,
+        request: &super::PagePromotionsRequest,
         options: RequestOptions,
-    ) -> Result<PromotionPage> {
+    ) -> Result<super::PromotionPage> {
         resource_call!(
             self,
             request,
@@ -316,15 +326,18 @@ impl Promotions {
             PromotionPage
         )
     }
-    pub async fn activate(&self, request: &PromotionActionRequest) -> Result<Promotion> {
+    pub async fn activate(
+        &self,
+        request: &super::PromotionActionRequest,
+    ) -> Result<super::Promotion> {
         self.activate_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn activate_with_options(
         &self,
-        request: &PromotionActionRequest,
+        request: &super::PromotionActionRequest,
         options: RequestOptions,
-    ) -> Result<Promotion> {
+    ) -> Result<super::Promotion> {
         resource_call!(
             self,
             request,
@@ -335,15 +348,18 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn deactivate(&self, request: &PromotionActionRequest) -> Result<Promotion> {
+    pub async fn deactivate(
+        &self,
+        request: &super::PromotionActionRequest,
+    ) -> Result<super::Promotion> {
         self.deactivate_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn deactivate_with_options(
         &self,
-        request: &PromotionActionRequest,
+        request: &super::PromotionActionRequest,
         options: RequestOptions,
-    ) -> Result<Promotion> {
+    ) -> Result<super::Promotion> {
         resource_call!(
             self,
             request,
@@ -356,16 +372,16 @@ impl Promotions {
     }
     pub async fn adjust_schedule(
         &self,
-        request: &AdjustPromotionScheduleRequest,
-    ) -> Result<Promotion> {
+        request: &super::AdjustPromotionScheduleRequest,
+    ) -> Result<super::Promotion> {
         self.adjust_schedule_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn adjust_schedule_with_options(
         &self,
-        request: &AdjustPromotionScheduleRequest,
+        request: &super::AdjustPromotionScheduleRequest,
         options: RequestOptions,
-    ) -> Result<Promotion> {
+    ) -> Result<super::Promotion> {
         resource_call!(
             self,
             request,
@@ -376,15 +392,18 @@ impl Promotions {
             Promotion
         )
     }
-    pub async fn archive(&self, request: &PromotionActionRequest) -> Result<Promotion> {
+    pub async fn archive(
+        &self,
+        request: &super::PromotionActionRequest,
+    ) -> Result<super::Promotion> {
         self.archive_with_options(request, RequestOptions::default())
             .await
     }
     pub async fn archive_with_options(
         &self,
-        request: &PromotionActionRequest,
+        request: &super::PromotionActionRequest,
         options: RequestOptions,
-    ) -> Result<Promotion> {
+    ) -> Result<super::Promotion> {
         resource_call!(
             self,
             request,

@@ -1,13 +1,10 @@
 //! Typed Inttegro API resource operations.
 
 #[allow(unused_imports)]
-use crate::generated::*;
-#[allow(unused_imports)]
 use crate::{
     BalanceSnapshot, Client, CountrySpecifications, CreateFileRequest, FileDownload,
     FulfillUploadRequest, OpenFileLinkRequest, RequestOptions, RequestSpec, Result,
 };
-
 /// Operations for Inttegro message templates.
 #[derive(Clone)]
 pub struct MessageTemplates {
@@ -20,16 +17,16 @@ impl MessageTemplates {
     }
 
     /// Create a message template
-    pub async fn create(&self, request: &CreateMessageTemplateRequest) -> Result<MessageTemplate> {
+    pub async fn create(&self, request: &super::CreateRequest) -> Result<super::MessageTemplate> {
         self.create_with_options(request, RequestOptions::default())
             .await
     }
     /// Create a message template with per-request options.
     pub async fn create_with_options(
         &self,
-        request: &CreateMessageTemplateRequest,
+        request: &super::CreateRequest,
         options: RequestOptions,
-    ) -> Result<MessageTemplate> {
+    ) -> Result<super::MessageTemplate> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -46,16 +43,16 @@ impl MessageTemplates {
     }
 
     /// Update a message template
-    pub async fn update(&self, request: &UpdateMessageTemplateRequest) -> Result<MessageTemplate> {
+    pub async fn update(&self, request: &super::UpdateRequest) -> Result<super::MessageTemplate> {
         self.update_with_options(request, RequestOptions::default())
             .await
     }
     /// Update a message template with per-request options.
     pub async fn update_with_options(
         &self,
-        request: &UpdateMessageTemplateRequest,
+        request: &super::UpdateRequest,
         options: RequestOptions,
-    ) -> Result<MessageTemplate> {
+    ) -> Result<super::MessageTemplate> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -72,16 +69,16 @@ impl MessageTemplates {
     }
 
     /// Publish a message template
-    pub async fn publish(&self, request: &MessageTemplateIDRequest) -> Result<MessageTemplate> {
+    pub async fn publish(&self, request: &super::IDRequest) -> Result<super::MessageTemplate> {
         self.publish_with_options(request, RequestOptions::default())
             .await
     }
     /// Publish a message template with per-request options.
     pub async fn publish_with_options(
         &self,
-        request: &MessageTemplateIDRequest,
+        request: &super::IDRequest,
         options: RequestOptions,
-    ) -> Result<MessageTemplate> {
+    ) -> Result<super::MessageTemplate> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -98,16 +95,16 @@ impl MessageTemplates {
     }
 
     /// Archive a message template
-    pub async fn archive(&self, request: &MessageTemplateIDRequest) -> Result<MessageTemplate> {
+    pub async fn archive(&self, request: &super::IDRequest) -> Result<super::MessageTemplate> {
         self.archive_with_options(request, RequestOptions::default())
             .await
     }
     /// Archive a message template with per-request options.
     pub async fn archive_with_options(
         &self,
-        request: &MessageTemplateIDRequest,
+        request: &super::IDRequest,
         options: RequestOptions,
-    ) -> Result<MessageTemplate> {
+    ) -> Result<super::MessageTemplate> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -124,16 +121,16 @@ impl MessageTemplates {
     }
 
     /// Look up a message template
-    pub async fn lookup(&self, request: &MessageTemplateIDRequest) -> Result<MessageTemplate> {
+    pub async fn lookup(&self, request: &super::IDRequest) -> Result<super::MessageTemplate> {
         self.lookup_with_options(request, RequestOptions::default())
             .await
     }
     /// Look up a message template with per-request options.
     pub async fn lookup_with_options(
         &self,
-        request: &MessageTemplateIDRequest,
+        request: &super::IDRequest,
         options: RequestOptions,
-    ) -> Result<MessageTemplate> {
+    ) -> Result<super::MessageTemplate> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -150,19 +147,16 @@ impl MessageTemplates {
     }
 
     /// Page message templates
-    pub async fn page(
-        &self,
-        request: &PageMessageTemplatesRequest,
-    ) -> Result<MessageTemplatesPage> {
+    pub async fn page(&self, request: &super::PageRequest) -> Result<super::Page> {
         self.page_with_options(request, RequestOptions::default())
             .await
     }
     /// Page message templates with per-request options.
     pub async fn page_with_options(
         &self,
-        request: &PageMessageTemplatesRequest,
+        request: &super::PageRequest,
         options: RequestOptions,
-    ) -> Result<MessageTemplatesPage> {
+    ) -> Result<super::Page> {
         self.client
             .request_resource(
                 RequestSpec {
@@ -181,17 +175,17 @@ impl MessageTemplates {
     /// Render a message template preview
     pub async fn render_preview(
         &self,
-        request: &RenderMessageTemplatePreviewRequest,
-    ) -> Result<MessageTemplatePreview> {
+        request: &super::RenderPreviewRequest,
+    ) -> Result<super::Preview> {
         self.render_preview_with_options(request, RequestOptions::default())
             .await
     }
     /// Render a message template preview with per-request options.
     pub async fn render_preview_with_options(
         &self,
-        request: &RenderMessageTemplatePreviewRequest,
+        request: &super::RenderPreviewRequest,
         options: RequestOptions,
-    ) -> Result<MessageTemplatePreview> {
+    ) -> Result<super::Preview> {
         self.client
             .request_resource(
                 RequestSpec {

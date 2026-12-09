@@ -2,22 +2,16 @@ use inttegro::money::Currency;
 use inttegro::offer::{
     CouponBenefitParams, CouponDuration, CouponDurationUnit, CouponPercentOff, CouponPromoDefaults,
     CreateCouponRequest, CreateDiscountRequest, CreatePromotionRequest, DiscountAppliesTo,
-    DiscountBenefitParams, DiscountPercentOffParams, OfferProfile, OfferTargetReference,
-    PromotionActivation, PromotionActivationMode, PromotionScheduleParams, PromotionTargetType,
-    PromotionVisibility,
+    DiscountBenefitParams, DiscountPercentOffParams, Profile, PromotionActivation,
+    PromotionActivationMode, PromotionScheduleParams, PromotionTargetType, PromotionVisibility,
+    TargetReference,
 };
-use inttegro::operating_policy::{
-    OperatingPolicyCapabilitiesInput, OperatingPolicySelection, OperatingPolicySelectionById,
-};
-use inttegro::order::{CreateOrderRequest, Order};
-use inttegro::otp::OTPPurpose;
-use inttegro::payout::{
-    PayoutBalanceTransaction, PayoutBalanceTransactionStatus, PayoutSettingsMutation,
-};
+use inttegro::operating_policy::{CapabilitiesInput, Selection, SelectionById};
+use inttegro::order::{CreateRequest, Order};
+use inttegro::otp::Purpose;
+use inttegro::payout::{BalanceTransaction, BalanceTransactionStatus, SettingsMutation};
 use inttegro::purchase_intent::PurchaseIntent;
-use inttegro::refund::{
-    Refund, RefundOrderLineItem, RefundSettlement, RefundSettlementPaymentMethod,
-};
+use inttegro::refund::{OrderLineItem, Refund, Settlement, SettlementPaymentMethod};
 use inttegro::{BalanceSnapshot, Client, CustomData, CustomDataPatch, RequestOptions};
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -28,13 +22,13 @@ fn assert_send_sync<T: Send + Sync>() {}
 fn public_types_are_concurrency_safe() {
     assert_send_sync::<Client>();
     assert_send_sync::<Order>();
-    assert_send_sync::<CreateOrderRequest>();
+    assert_send_sync::<CreateRequest>();
     let _ = RequestOptions::default();
 }
 
 #[test]
 fn offer_resources_are_typed_and_preserve_wire_shapes() {
-    let profile = OfferProfile {
+    let profile = Profile {
         name: "Launch offer".into(),
         about: None,
     };
@@ -80,7 +74,7 @@ fn offer_resources_are_typed_and_preserve_wire_shapes() {
             mode: PromotionActivationMode::Automatic,
         },
         priority: 10,
-        coupon: Some(OfferTargetReference {
+        coupon: Some(TargetReference {
             id: "co_123".into(),
         }),
         discount: None,
@@ -127,7 +121,7 @@ fn resource_modules_expose_canonical_models_and_clients() {
     let _: Option<inttegro::payment_method::PaymentMethod> = None;
     let _: Option<inttegro::payment_method::PaymentMethods> = None;
     let _: Option<inttegro::refund::Refund> = None;
-    let _: Option<inttegro::country::CountrySpecification> = None;
+    let _: Option<inttegro::country::Specification> = None;
     let _: Option<inttegro::children_policy::ChildrenPolicy> = None;
     let _: Option<inttegro::operating_policy::OperatingPolicy> = None;
     let _: Option<inttegro::operating_policy::OperatingPolicies> = None;
@@ -135,7 +129,7 @@ fn resource_modules_expose_canonical_models_and_clients() {
 
 #[test]
 fn operating_policy_selection_preserves_named_and_inline_wire_shapes() {
-    let named = OperatingPolicySelection::ById(OperatingPolicySelectionById {
+    let named = Selection::ById(SelectionById {
         id: "op_123".into(),
     });
     assert_eq!(
@@ -143,11 +137,9 @@ fn operating_policy_selection_preserves_named_and_inline_wire_shapes() {
         serde_json::json!({"id": "op_123"})
     );
 
-    let inline = OperatingPolicySelection::Inline(
-        inttegro::operating_policy::InlineOperatingPolicySelection {
-            capabilities: OperatingPolicyCapabilitiesInput::default(),
-        },
-    );
+    let inline = Selection::Inline(inttegro::operating_policy::InlineSelection {
+        capabilities: CapabilitiesInput::default(),
+    });
     assert_eq!(
         serde_json::to_value(inline).unwrap(),
         serde_json::json!({"capabilities": {}})
@@ -179,14 +171,14 @@ fn currency_constants_preserve_iso_codes_and_lowercase_wire_values() {
 #[test]
 fn otp_purposes_preserve_closed_wire_values() {
     assert_eq!(
-        serde_json::to_value(OTPPurpose::SignIn).unwrap(),
+        serde_json::to_value(Purpose::SignIn).unwrap(),
         serde_json::json!("sign_in")
     );
 }
 
 #[test]
 fn payout_contributions_expose_their_typed_allocation_status() {
-    let contribution: PayoutBalanceTransaction = serde_json::from_value(serde_json::json!({
+    let contribution: BalanceTransaction = serde_json::from_value(serde_json::json!({
         "allocated_amount": {"currency": "ghs", "value": 12_500},
         "amount": {"currency": "ghs", "value": 20_000},
         "id": "bt_123",
@@ -194,10 +186,7 @@ fn payout_contributions_expose_their_typed_allocation_status() {
     }))
     .unwrap();
 
-    assert_eq!(
-        contribution.status,
-        PayoutBalanceTransactionStatus::Reserved
-    );
+    assert_eq!(contribution.status, BalanceTransactionStatus::Reserved);
     assert_eq!(
         serde_json::to_value(contribution).unwrap()["status"],
         serde_json::json!("reserved")
@@ -263,7 +252,13 @@ fn balance_transaction_exposes_all_public_allocations() {
             "type": "payment",
             "payment_id": "py_1",
             "order_id": "or_1",
-            "amount": {"currency": "ghs", "value": 2500},
+            "amount": {
+                "available": 1500,
+                "currency": "ghs",
+                "pending": 1000,
+                "spent": 0,
+                "value": 2500
+            },
             "available_amount": {"currency": "ghs", "value": 1500},
             "pending_amount": {"currency": "ghs", "value": 1000},
             "spent_amount": {"currency": "ghs", "value": 0},
@@ -282,18 +277,18 @@ fn balance_transaction_exposes_all_public_allocations() {
         }))
         .unwrap();
 
+    assert_eq!(transaction.amount.available, Some(1500));
+    assert_eq!(transaction.amount.spent, Some(0));
     assert_eq!(transaction.available_amount.unwrap().value, 1500);
     let allocation = transaction.allocations.unwrap().into_iter().next().unwrap();
-    let inttegro::balance_transaction::BalanceTransactionAllocation::Payout {
-        payout, status, ..
-    } = allocation
+    let inttegro::balance_transaction::Allocation::Payout { payout, status, .. } = allocation
     else {
         panic!("expected payout allocation");
     };
     assert_eq!(payout.id, "po_1");
     assert_eq!(
         status,
-        inttegro::balance_transaction::BalanceTransactionAllocationStatus::Pending
+        inttegro::balance_transaction::AllocationStatus::Pending
     );
 }
 
@@ -345,7 +340,7 @@ fn purchase_intent_exposes_nested_response_types() {
 
 #[test]
 fn payout_settings_expose_known_destinations_statically() {
-    let settings: PayoutSettingsMutation = serde_json::from_value(serde_json::json!({
+    let settings: SettingsMutation = serde_json::from_value(serde_json::json!({
         "destinations": {"ghs": "fa_123"},
         "fx_enabled": true,
         "id": "settings_123",
@@ -398,16 +393,16 @@ fn refund_settlement_is_discriminated_and_masked() {
     }))
     .unwrap();
 
-    let RefundSettlement::PaymentMethod { payment_method } = refund.settlement else {
+    let Settlement::PaymentMethod { payment_method } = refund.settlement else {
         panic!("expected payment-method settlement");
     };
-    let RefundSettlementPaymentMethod::BankAccount { bank_account, .. } = payment_method else {
+    let SettlementPaymentMethod::BankAccount { bank_account, .. } = payment_method else {
         panic!("expected bank-account snapshot");
     };
-    let inttegro::refund::RefundSettlementBankAccount::GhanaBankAccount { ghana_bank_account } =
+    let inttegro::refund::SettlementBankAccount::GhanaBankAccount { ghana_bank_account } =
         bank_account;
     assert_eq!(ghana_bank_account.account_number, "****1234");
-    let RefundOrderLineItem::Product {
+    let OrderLineItem::Product {
         quantity, product, ..
     } = refund.line_items[0].order_line_item.as_ref().unwrap()
     else {
@@ -417,14 +412,14 @@ fn refund_settlement_is_discriminated_and_masked() {
     assert_eq!(product.id.as_deref(), Some("prod_123"));
 
     assert!(
-        serde_json::from_value::<RefundSettlement>(serde_json::json!({
+        serde_json::from_value::<Settlement>(serde_json::json!({
             "type": "offline",
             "payment_method": {"id": "pm_123", "type": "mobile_money"}
         }))
         .is_err()
     );
     assert!(
-        serde_json::from_value::<RefundSettlement>(serde_json::json!({
+        serde_json::from_value::<Settlement>(serde_json::json!({
             "type": "payment_method"
         }))
         .is_err()

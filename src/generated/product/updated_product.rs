@@ -1,6 +1,6 @@
 //! Generated, typed Inttegro domain or request value. Do not edit manually.
 
-use crate::{CustomData, ProductDimensions, ProductPriceSummary, ProductType};
+use crate::CustomData;
 use serde::{Deserialize, Serialize};
 
 /// Typed Inttegro domain value.
@@ -13,7 +13,7 @@ pub struct UpdatedProduct {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub about: Option<String>,
     #[serde(rename = "type")]
-    pub r#type: ProductType,
+    pub r#type: super::Type,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -23,9 +23,9 @@ pub struct UpdatedProduct {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_data: Option<CustomData>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub dimensions: Option<ProductDimensions>,
+    pub dimensions: Option<super::Dimensions>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prices: Option<Vec<ProductPriceSummary>>,
+    pub prices: Option<Vec<super::PriceSummary>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unit_dim: Option<String>,
     pub created_at: crate::Timestamp,
